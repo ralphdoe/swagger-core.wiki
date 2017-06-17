@@ -71,7 +71,7 @@ Name | Description
 [@Parameters](#apiimplicitparam-apiimplicitparams) | A wrapper to allow a list of multiple ApiImplicitParam objects.
 [@ApiModel](#apimodel) | Provides additional information about Swagger models.
 [@ApiModelProperty](#apimodelproperty) | Adds and manipulates data of a model property.
-[@Operation](#apioperation) | Describes an operation or typically a HTTP method against a specific path.
+[@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
 [@ApiParam](#apiparam) | Adds additional meta-data for operation parameters. 
 [@Response](#apiresponses-apiresponse) | Describes a possible response of an operation. 
 [@Responses](#apiresponses-apiresponse) | A wrapper to allow a list of multiple ApiResponse objects.
@@ -175,7 +175,7 @@ The output would be:
 
 ### [@ApiResponses](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
 
-It's a common practice to return errors (or other success messages) using HTTP status codes. While the general return type of an operation is defined in the [@ApiOperation](#apioperation), the rest of the return codes should be described using these annotations.
+It's a common practice to return errors (or other success messages) using HTTP status codes. While the general return type of an operation is defined in the [@Operation](#operation), the rest of the return codes should be described using these annotations.
 
 The `@ApiResponse` describes a concrete possible response. It cannot be used directly on the method or class/interface and needs to be included in the array value of `@ApiResponses` (whether there's one response or more).
 
@@ -327,7 +327,7 @@ In the above sample we can see a Servlet definition with several parameters. The
 
 ### [@ResponseHeader](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ResponseHeader.html)
 
-If you want to describe a response header, you can simply add it to your [@ApiOperation](#apioperation) or [@ApiResponse](#apiresponses-apiresponse), while supplying the name of the header, a description and a type.
+If you want to describe a response header, you can simply add it to your [@Operation](#operation) or [@ApiResponse](#apiresponses-apiresponse), while supplying the name of the header, a description and a type.
 
 For example, in a given response, it would look as follows:
 
@@ -511,7 +511,7 @@ See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html
 
 ### [@Extension](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Extension.html)
 
-The extension annotation allows for adding of [extension properties](http://swagger.io/specification#vendorExtensions) to a Swagger definition. It is currently supported within the  @ApiOperation, @Info and @Tag annotations. There are two ways to use it:
+The extension annotation allows for adding of [extension properties](http://swagger.io/specification#vendorExtensions) to a Swagger definition. It is currently supported within the  @Operation, @Info and @Tag annotations. There are two ways to use it:
 
 ```java
 ...
