@@ -8,7 +8,7 @@ The documentation for each annotation is meant as an overview of its usage. Each
 
 At the very least:
  
-`@Api` is required to declare an API resource.
+`@Api` is required to declare an API resource. (Doesn't apply)
 
 `@javax.ws.rs.Path` is required at class level (since v1.5.8) to have Swagger scan root resoure, in compliance with JAX-RS spec.
 
@@ -16,7 +16,7 @@ Without having those two combined, no output will be generated, unless scanAllRe
 
 
 
-Servlets require `@ApiImplicitParam` to define the method parameters whereas JAX-RS based application can utilize the basic `@XxxxParam` annotations (`@QueryParam`, `@PathParam`...).
+Servlets require `@Parameters` to define the method parameters whereas JAX-RS based application can utilize the basic `@XxxxParam` annotations (`@QueryParam`, `@PathParam`...).
 
 The following table summarizes parsing behaviour depending on annotations and `ReaderConfig.scanAllResources` value
 
@@ -67,14 +67,14 @@ Table of contents:
 Name | Description 
 --- | --- 
 [@Api](#api) | Marks a class as a Swagger resource. 
-[@ApiImplicitParam](#apiimplicitparam-apiimplicitparams) | Represents a single parameter in an API Operation.
-[@ApiImplicitParams](#apiimplicitparam-apiimplicitparams) | A wrapper to allow a list of multiple ApiImplicitParam objects.
+[@Parameter](#apiimplicitparam-apiimplicitparams) | Represents a single parameter in an OpenAPI Operation.
+[@Parameters](#apiimplicitparam-apiimplicitparams) | A wrapper to allow a list of multiple ApiImplicitParam objects.
 [@ApiModel](#apimodel) | Provides additional information about Swagger models.
 [@ApiModelProperty](#apimodelproperty) | Adds and manipulates data of a model property.
 [@Operation](#apioperation) | Describes an operation or typically a HTTP method against a specific path.
 [@ApiParam](#apiparam) | Adds additional meta-data for operation parameters. 
 [@Response](#apiresponses-apiresponse) | Describes a possible response of an operation. 
-[@ApiResponses](#apiresponses-apiresponse) | A wrapper to allow a list of multiple ApiResponse objects.
+[@Responses](#apiresponses-apiresponse) | A wrapper to allow a list of multiple ApiResponse objects.
 [@Authorization](#authorization-authorizationscope) | Declares an authorization scheme to be used on a resource or an operation.
 [@AuthorizationScope](#authorization-authorizationscope) | Describes an OAuth2 authorization scope.
 [@ResponseHeader](#responseHeader) | Represents a header that can be provided as part of the response.
