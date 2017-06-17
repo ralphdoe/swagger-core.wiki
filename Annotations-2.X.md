@@ -128,18 +128,19 @@ In swagger-core 1.5.X, `description()`, `basePath()`, and `position()` are no lo
 
 ## Operation Declaration
 
-### [@ApiOperation](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiOperation.html)
+### [@Operation](https://github.com/OAI/OpenAPI-Specification/blob/OpenAPI.next/versions/3.0.md#operationObject)
 
-The `@ApiOperation` is used to declare a single operation. An operation is considered a unique combination of a path and a HTTP method.
+The `@Operation` is used to declare a single operation. An operation is considered a unique combination of a path and a HTTP method.
 
 A JAX-RS usage would be:
 ```java
  @GET
  @Path("/findByStatus")
- @ApiOperation(value = "Finds Pets by status",
-    notes = "Multiple status values can be provided with comma seperated strings",
-    response = Pet.class,
-    responseContainer = "List")
+ @Operation(
+ summary = "Finds Pets by status",
+                description = "Multiple status values can be provided with comma seperated strings",
+                operationId = "getWithNoParameters",
+                deprecated = true)
  public Response findPetsByStatus(...) { ... }
 ```
 
@@ -194,13 +195,13 @@ In swagger-core 1.5.X, you can also add description of response headers as seen 
 
 ### [@Authorization](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/AuthorizationScope.html)
 
-These annotations are used as input to [@Api](#api) and [@ApiOperation](#apioperation) only, and not directly on the resources and operations. Once you've declared and configured which authorization schemes you support in your API, you can use these annotation to note which authorization scheme is required on a resource or a specific operation. The `@AuthorizationScope` is specific to the case of an OAuth2 authorization scheme where you may want to specify specific supported scopes.
+These annotations are used as input to [@Api](#api) and [@Operation](#operation) only, and not directly on the resources and operations. Once you've declared and configured which authorization schemes you support in your API, you can use these annotation to note which authorization scheme is required on a resource or a specific operation. The `@AuthorizationScope` is specific to the case of an OAuth2 authorization scheme where you may want to specify specific supported scopes.
 
 The @Authorization and @AuthorizationScope translate to the [Security Requirement Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#securityRequirementObject).
 
 The behavior between the implementations (JAX-RS, Servlets or otherwise) is the same:
 ```java
-  @ApiOperation(value = "Add a new pet to the store", 
+  @Operation(value = "Add a new pet to the store", 
     authorizations = {
       @Authorization(
           value="petoauth", 
@@ -211,7 +212,7 @@ The behavior between the implementations (JAX-RS, Servlets or otherwise) is the 
   public Response addPet(...) {...}
 ```
 
-In this case we declare that the `addPet` operation uses the `petoauth` authorization scheme (we'll assume it is an OAuth2 authorization scheme). Then using the `@AuthorizationScope` we fine-tune the definition by saying it requires the `add:pet` scope. As mentioned above, you can see that `@AuthorizationScope` is used as an input to `@Authorization`, and that in turn is used as input to `@ApiOperation`. Remember, these annotations can only be used as input to `@Api` and `@ApiOperation`. Using any of them directly on a class or a method will be ignored.
+In this case we declare that the `addPet` operation uses the `petoauth` authorization scheme (we'll assume it is an OAuth2 authorization scheme). Then using the `@AuthorizationScope` we fine-tune the definition by saying it requires the `add:pet` scope. As mentioned above, you can see that `@AuthorizationScope` is used as an input to `@Authorization`, and that in turn is used as input to `@Operation`. Remember, these annotations can only be used as input to `@Api` and `@Operation`. Using any of them directly on a class or a method will be ignored.
 
 The output would be:
 ```js
