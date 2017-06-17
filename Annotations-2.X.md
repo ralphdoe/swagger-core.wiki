@@ -66,14 +66,14 @@ Table of contents:
 
 Name | Description 
 --- | --- 
-[@Api](#api) | Marks a class as a Swagger resource.
+[@Api](#api) | Marks a class as a Swagger resource. 
 [@ApiImplicitParam](#apiimplicitparam-apiimplicitparams) | Represents a single parameter in an API Operation.
 [@ApiImplicitParams](#apiimplicitparam-apiimplicitparams) | A wrapper to allow a list of multiple ApiImplicitParam objects.
 [@ApiModel](#apimodel) | Provides additional information about Swagger models.
 [@ApiModelProperty](#apimodelproperty) | Adds and manipulates data of a model property.
-[@ApiOperation](#apioperation) | Describes an operation or typically a HTTP method against a specific path.
+[@Operation](#apioperation) | Describes an operation or typically a HTTP method against a specific path.
 [@ApiParam](#apiparam) | Adds additional meta-data for operation parameters. 
-[@ApiResponse](#apiresponses-apiresponse) | Describes a possible response of an operation. 
+[@Response](#apiresponses-apiresponse) | Describes a possible response of an operation. 
 [@ApiResponses](#apiresponses-apiresponse) | A wrapper to allow a list of multiple ApiResponse objects.
 [@Authorization](#authorization-authorizationscope) | Declares an authorization scheme to be used on a resource or an operation.
 [@AuthorizationScope](#authorization-authorizationscope) | Describes an OAuth2 authorization scope.
