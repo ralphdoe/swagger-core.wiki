@@ -52,6 +52,23 @@ scanAllResources | parse
 subresource | parse
 @Api subresource | parse
 
+**NOTE**: in version 2.0 only, @Api annotation **doesn't exist**, @Path is sufficient, according to the following table:
+
+Annotations | Result
+--- | ---
+@Api | skip
+@Path | parse
+scanAllResources | parse
+@Api hidden | skip
+@Api @Path hidden | skip
+@Api hidden scanAllResources | skip
+@Api scanAllResources | skip
+@Api @Path | parse
+@Api hidden scanAllResources | skip
+@Path scanAllResources | parse
+subresource | parse
+@Api subresource | parse
+
 Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
 * [Resource API Declaration](#resource-api-declaration)
