@@ -1,14 +1,12 @@
 # Swagger-Core Open API Specification Annotations
 
-In order to generate the OpenAPI documentation, swagger-core offers a set of annotations to declare and manipulate the output. The swagger-core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/OpenAPI.next/versions/3.0.md). A user is not required to be familiar with the full aspects of the Swagger Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
+In order to generate the OpenAPI documentation, swagger-core offers a set of annotations to declare and manipulate the output. The swagger-core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
 
-This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API models. 
+This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API models.
 
 The documentation for each annotation is meant as an overview of its usage. Each annotation also has links to its javadocs (both on the header and at the end of the overview). The javadocs provide you with additional information about each annotation, especially dealing with some edge cases.
 
 At the very least:
- 
-`@Api` is required to declare an API resource. (Doesn't apply)
 
 `@javax.ws.rs.Path` is required at class level (since v1.5.8) to have Swagger scan root resoure, in compliance with JAX-RS spec.
 
@@ -58,32 +56,24 @@ Table of contents:
 * [Operation Declaration](#operation-declaration)
 * [Model Declaration](#model-declaration)
 * [Swagger Definition](#swagger-definition)
-* [Customising the Swagger Definition](#customising-the-swagger-definition) 
+* [Customising the Swagger Definition](#customising-the-swagger-definition)
 
 **For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs) are available as well.**
 
 ## Quick Annotation Overview
 
-Name | Description 
---- | --- 
-[@Api](#api) | Marks a class as a Swagger resource. 
-[@Parameter](#apiimplicitparam-apiimplicitparams) | Represents a single parameter in an OpenAPI Operation.
-[@Parameters](#apiimplicitparam-apiimplicitparams) | A wrapper to allow a list of multiple ApiImplicitParam objects.
-[@ApiModel](#apimodel) | Provides additional information about Swagger models.
-[@ApiModelProperty](#apimodelproperty) | Adds and manipulates data of a model property.
+Name | Description
+--- | ---
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
-[@ApiParam](#apiparam) | Adds additional meta-data for operation parameters. 
-[@Response](#apiresponses-apiresponse) | Describes a possible response of an operation. 
-[@Responses](#apiresponses-apiresponse) | A wrapper to allow a list of multiple ApiResponse objects.
-[@Authorization](#authorization-authorizationscope) | Declares an authorization scheme to be used on a resource or an operation.
-[@AuthorizationScope](#authorization-authorizationscope) | Describes an OAuth2 authorization scope.
-[@ResponseHeader](#responseHeader) | Represents a header that can be provided as part of the response.
+[@Parameter](#apiimplicitparam-apiimplicitparams) | Represents a single parameter in an OpenAPI Operation.
+[@Parameters](#apiimplicitparam-apiimplicitparams) | A wrapper to allow a list of multiple Parameter objects.
+[@RequestBody](#requestbody-requestbody) | RequestBody Description
+[@ApiResponse](#apiresponse-apiresponse) | ApiResponse Description
+[@Link](#link-link) | Link Description
+[@LinkParameters](#linkparameters-linkparameters) | Link Description
 
-The latest release also adds a number of annotations for adding extensions and metadata at the Swagger Definition level: 
-
-Name | Description 
---- | --- 
-[@SwaggerDefinition](#swaggerdefinition) | Definition-level properties to be added to the generated Swagger definition
+Name | Description
+--- | ---
 [@Info](#info) | General metadata for a Swagger definition
 [@Contact](#contact) | Properties to describe the contact person for a Swagger definition
 [@License](#license) | Properties to describe the license for a Swagger definition
@@ -95,7 +85,7 @@ Name | Description
 ### [@Api](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Api.html)
 
 In Swagger 2.0, resources were replaced by tags, and this impacts the `@Api` annotation. It is no longer used to declare a resource, and it is now used to apply definitions for all the operations defined under it.
- 
+
 A JAX-RS usage would be:
 ```java
 @Path("/pet")
@@ -108,7 +98,7 @@ public class PetResource {
 }
 ```
 
-In this example, we're saying that the tag for the operations under this class is `pet` (so they would all be grouped together). Swagger will pick up on the `@Produces` annotation but you can override this value if you wish. 
+In this example, we're saying that the tag for the operations under this class is `pet` (so they would all be grouped together). Swagger will pick up on the `@Produces` annotation but you can override this value if you wish.
 
 `@Api` can also be used to declare authorization at the resource-level. These definitions apply to all operations under this resource, but can be overridden at the operation level if needed. In the example above, we're adding a previously-declared OAuth2 authorization scheme without any scopes. For further details, check the [@Authorization](#authorization-authorizationscope) annotation.
 
@@ -138,7 +128,7 @@ A JAX-RS usage would be:
  @Path("/findByStatus")
  @Operation(
       summary = "Finds Pets by status",
-      description = "Multiple status values can be provided with comma separated", 
+      description = "Multiple status values can be provided with comma separated",
       operationId = "getWithNoParameters",
       deprecated = true)
  public Response findPetsByStatus(...) { ... }
@@ -182,8 +172,8 @@ The `@ApiResponse` describes a concrete possible response. It cannot be used dir
 If the response is accompanied with a body, the body model can be described as well (one model per response).
 
 ```java
-  @ApiResponses(value = { 
-      @ApiResponse(code = 400, message = "Invalid ID supplied", 
+  @ApiResponses(value = {
+      @ApiResponse(code = 400, message = "Invalid ID supplied",
                    responseHeaders = @ResponseHeader(name = "X-Rack-Cache", description = "Explains whether or not a cache was used", response = Boolean.class)),
       @ApiResponse(code = 404, message = "Pet not found") })
   public Response getPetById(...) {...}
@@ -201,10 +191,10 @@ The @Authorization and @AuthorizationScope translate to the [Security Requiremen
 
 The behavior between the implementations (JAX-RS, Servlets or otherwise) is the same:
 ```java
-  @Operation(value = "Add a new pet to the store", 
+  @Operation(value = "Add a new pet to the store",
     authorizations = {
       @Authorization(
-          value="petoauth", 
+          value="petoauth",
           scopes = { @AuthorizationScope(scope = "add:pet") }
           )
     }
@@ -283,7 +273,7 @@ Since there can be several parameters to be included, the `@ApiImplicitParams` a
 
 In the Swagger Specification, these translate to the [Parameter Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#parameterObject).
 
-When defining parameters implicitly, it's important to set `name`, `dataType` and `paramType` for Swagger's definitions to be proper. 
+When defining parameters implicitly, it's important to set `name`, `dataType` and `paramType` for Swagger's definitions to be proper.
 
 ```java
  @ApiImplicitParams({
@@ -332,8 +322,8 @@ If you want to describe a response header, you can simply add it to your [@Opera
 For example, in a given response, it would look as follows:
 
 ```java
-  @ApiResponses(value = { 
-      @ApiResponse(code = 400, message = "Invalid ID supplied", 
+  @ApiResponses(value = {
+      @ApiResponse(code = 400, message = "Invalid ID supplied",
                    responseHeaders = @ResponseHeader(name = "X-Rack-Cache", description = "Explains whether or not a cache was used", response = Boolean.class)),
       @ApiResponse(code = 404, message = "Pet not found") })
   public Response getPetById(...) {...}
@@ -428,12 +418,12 @@ The SwaggerDefinition annotation provides properties corresponding to many (but 
                 title = "The Weather API",
                 termsOfService = "http://theweatherapi.io/terms.html",
                 contact = @Contact(
-                   name = "Rain Moore", 
-                   email = "rain.moore@theweatherapi.io", 
+                   name = "Rain Moore",
+                   email = "rain.moore@theweatherapi.io",
                    url = "http://theweatherapi.io"
                 ),
                 license = @License(
-                   name = "Apache 2.0", 
+                   name = "Apache 2.0",
                    url = "http://www.apache.org/licenses/LICENSE-2.0"
                 )
         ),
@@ -442,7 +432,7 @@ The SwaggerDefinition annotation provides properties corresponding to many (but 
         schemes = {SwaggerDefinition.Scheme.HTTP, SwaggerDefinition.Scheme.HTTPS},
         tags = {
                 @Tag(name = "Private", description = "Tag used to denote operations as private")
-        }, 
+        },
         externalDocs = @ExternalDocs(value = "Meteorology", url = "http://theweatherapi.io/meteorology.html")
 )
 public interface TheWeatherApiConfig {
@@ -480,8 +470,8 @@ The @Contact annotation adds contact properties to the @Info section of a Swagge
         info = @Info(
                 ...
                 contact = @Contact(
-                   name = "Rain Moore", 
-                   email = "rain.moore@theweatherapi.io", 
+                   name = "Rain Moore",
+                   email = "rain.moore@theweatherapi.io",
                    url = "http://theweatherapi.io"
                 ),
                 ...
@@ -500,14 +490,14 @@ The @License annotation adds license properties to the @Info section of a Swagge
         info = @Info(
                 ...
                 license = @License(
-                   name = "Apache 2.0", 
+                   name = "Apache 2.0",
                    url = "http://www.apache.org/licenses/LICENSE-2.0"
                 )
         ),
 ...
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/License.html) for a list of supported properties. 
+See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/License.html) for a list of supported properties.
 
 ### [@Extension](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Extension.html)
 
@@ -524,7 +514,7 @@ The extension annotation allows for adding of [extension properties](http://swag
 ...
 ```
 
-which will result in the following json: 
+which will result in the following json:
 
 ```js
 ...
@@ -539,7 +529,7 @@ Alternatively you can name the extension:
 
 ```java
 ...
-   extensions = { 
+   extensions = {
        @Extension( name = "my-extension", properties = {
            @ExtensionProperty(name = "test1", value = "value1"),
            @ExtensionProperty(name = "test2", value = "value2")
@@ -548,7 +538,7 @@ Alternatively you can name the extension:
 ...
 ```
 
-which will result in the following json: 
+which will result in the following json:
 
 ```js
 ...
