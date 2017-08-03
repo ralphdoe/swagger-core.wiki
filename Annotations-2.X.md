@@ -12,43 +12,7 @@ At the very least:
 
 Without having those two combined, no output will be generated, unless scanAllResources config option is not set, in which case also @Path annotatied classes with no @Api annotation will be scanned.
 
-
-
 Servlets require `@Parameters` to define the method parameters whereas JAX-RS based application can utilize the basic `@XxxxParam` annotations (`@QueryParam`, `@PathParam`...).
-
-The following table summarizes parsing behaviour depending on annotations and `ReaderConfig.scanAllResources` value
-
-Annotations | Result
---- | ---
-@Api | skip
-@Path | skip
-scanAllResources | skip
-@Api hidden | skip
-@Api @Path hidden | skip
-@Api hidden scanAllResources | skip
-@Api scanAllResources | skip
-@Api @Path | parse
-@Api hidden scanAllResources | skip
-@Path scanAllResources | parse
-subresource | parse
-@Api subresource | parse
-
-**NOTE**: in version 1.5.8 only, @Api annotation is not needed to have class scanned, @Path is sufficient, according to the following table:
-
-Annotations | Result
---- | ---
-@Api | skip
-@Path | parse
-scanAllResources | parse
-@Api hidden | skip
-@Api @Path hidden | skip
-@Api hidden scanAllResources | skip
-@Api scanAllResources | skip
-@Api @Path | parse
-@Api hidden scanAllResources | skip
-@Path scanAllResources | parse
-subresource | parse
-@Api subresource | parse
 
 Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
@@ -65,12 +29,15 @@ Table of contents:
 Name | Description
 --- | ---
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
-[@Parameter](#apiimplicitparam-apiimplicitparams) | Represents a single parameter in an OpenAPI Operation.
-[@Parameters](#apiimplicitparam-apiimplicitparams) | A wrapper to allow a list of multiple Parameter objects.
-[@RequestBody](#requestbody-requestbody) | RequestBody Description
-[@ApiResponse](#apiresponse-apiresponse) | ApiResponse Description
+[@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
+[@Parameters](#parameters) | A wrapper to allow a list of multiple Parameter objects.
+[@RequestBody](#requestbody) | RequestBody Description
+[@ApiResponse](#apiresponse) | ApiResponse Description
+[@Callback](#callback-callback) | Callback Description
 [@Link](#link-link) | Link Description
-[@LinkParameters](#linkparameters-linkparameters) | Link Description
+[@LinkParameters](#linkparameters) | Link Description
+[@Content](#content) | Content Description
+[@Schema](#schema) | Schema Description
 
 Name | Description
 --- | ---
@@ -78,43 +45,14 @@ Name | Description
 [@Contact](#contact) | Properties to describe the contact person for a Swagger definition
 [@License](#license) | Properties to describe the license for a Swagger definition
 [@Extension](#extension) | Adds an extension with contained properties
-[@ExtensionProperty](#extensionproperty) | Adds custom properties to an extension
+[@ExtensionProperty](#extensionProperty) | Adds custom properties to an extension
 
-## Resource API Declaration
-
-### [@Api](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Api.html)
-
-In Swagger 2.0, resources were replaced by tags, and this impacts the `@Api` annotation. It is no longer used to declare a resource, and it is now used to apply definitions for all the operations defined under it.
-
-A JAX-RS usage would be:
-```java
-@Path("/pet")
-@Api(value = "pet", authorizations = {
-      @Authorization(value="sampleoauth", scopes = {})
-    })
-@Produces({"application/json", "application/xml"})
-public class PetResource {
- ...
-}
-```
-
-In this example, we're saying that the tag for the operations under this class is `pet` (so they would all be grouped together). Swagger will pick up on the `@Produces` annotation but you can override this value if you wish.
-
-`@Api` can also be used to declare authorization at the resource-level. These definitions apply to all operations under this resource, but can be overridden at the operation level if needed. In the example above, we're adding a previously-declared OAuth2 authorization scheme without any scopes. For further details, check the [@Authorization](#authorization-authorizationscope) annotation.
-
-Instead of using the `value()`, you can use the `tags()` property which allows you to set multiple tags for the operations. For example:
-
-```java
-@Api(tags = {"external_info","user_info"})
-```
-
-Note that in this case, `value()` would be ignored even if it exists.
-
-The boolean `hidden` property can be used to entirely hide an @Api even if it declared. This is especially useful when using sub-resources to remove unwanted artifacts.
-
-In swagger-core 1.5.X, `description()`, `basePath()`, and `position()` are no longer used.
-
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Api.html).**
+Name | Description
+--- | ---
+[@SecurityRequirement](#securityRequirement) | Security Requirement Description
+[@SecurityScheme](#securityScheme) | Security Scheme Description
+[@OAuthFlow](#oAuthFlow) | OAuthFlow Description
+[@OAuthFlows](#oAuthFlows) | OAuthFlows Description
 
 ## Operation Declaration
 
