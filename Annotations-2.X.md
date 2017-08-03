@@ -16,6 +16,7 @@ Servlets require `@Parameters` to define the method parameters whereas JAX-RS ba
 
 Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
+* [Security Annotation Overview](#security-annotation-overview)
 * [Resource API Declaration](#resource-api-declaration)
 * [Operation Declaration](#operation-declaration)
 * [Model Declaration](#model-declaration)
@@ -31,11 +32,11 @@ Name | Description
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
 [@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
 [@Parameters](#parameters) | A wrapper to allow a list of multiple Parameter objects.
-[@RequestBody](#requestbody) | RequestBody Description
-[@ApiResponse](#apiresponse) | ApiResponse Description
-[@Callback](#callback-callback) | Callback Description
-[@Link](#link-link) | Link Description
-[@LinkParameters](#linkparameters) | Link Description
+[@RequestBody](#requestBody) | RequestBody Description
+[@ApiResponse](#apiResponse) | ApiResponse Description
+[@Callback](#callback) | Callback Description
+[@Link](#link) | Link Description
+[@LinkParameters](#linkParameters) | Link Description
 [@Content](#content) | Content Description
 [@Schema](#schema) | Schema Description
 
@@ -46,6 +47,8 @@ Name | Description
 [@License](#license) | Properties to describe the license for a Swagger definition
 [@Extension](#extension) | Adds an extension with contained properties
 [@ExtensionProperty](#extensionProperty) | Adds custom properties to an extension
+
+## Security Annotation Overview
 
 Name | Description
 --- | ---
