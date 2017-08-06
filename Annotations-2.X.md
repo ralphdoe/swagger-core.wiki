@@ -345,7 +345,7 @@ responses:
                 $ref: '#/components/schemas/Pet'
 ```
 
-## OpenAPI Info, Contact, Licence
+## OpenAPI Info, Contact, License
 
 ### [@Info](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html)
 
