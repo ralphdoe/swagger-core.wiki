@@ -36,8 +36,8 @@ Name | Description
 [@Callback](#callback) | Callback Description
 [@Link](#link) | Link Description
 [@LinkParameters](#linkParameters) | Link Description
-[@Content](#content) | Content Description
-[@Schema](#schema) | Schema Description
+[@Content](#content) | Provides schema and examples for a particular media type.
+[@Schema](#schema) |  Allows the definition of input and output data
 
 Name | Description
 --- | ---
@@ -290,6 +290,30 @@ The json response is:
 
 **For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html).**
 
+### [@Content](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Content.html)
+
+The content  object is a container and it provides schema and examples for a particular media type.
+
+
+At its basic functionality, you an use `@Content` in several parts:
+```java
+@ApiResponse(
+    content = @Content(mediaType = "application/json",
+            schema = @Schema(implementation = Pet.class)))
+```
+
+The output would be something like that:
+```js
+responses:
+  default:
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/Pet'
+  400:
+    description: Invalid status value
+```
+
 ## Model Declaration
 
 ### [@Schema](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Schema.html)
@@ -297,7 +321,7 @@ The json response is:
 Swagger-core builds the model definitions based on the references to them throughout the API introspection. The `@Schema` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
 The Schema Object allows the definition of input and output data types. These types can be objects, but also primitives and arrays. This object is an extended subset of the JSON Schema Specification.
 
-This translates to the [Schema Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#schemaObject) in the OpenAPI Specification.
+This translates to the [Schema Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#schema) in the OpenAPI Specification.
 
 At its basic functionality, you an use `@Schema` to change the name of the model and add a description to it, it can be builded in two ways, the manual one:
 ```java
