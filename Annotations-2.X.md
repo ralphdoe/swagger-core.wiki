@@ -110,11 +110,11 @@ The output would be:
 
 **For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiOperation.html).**
 
-### [@ApiResponses](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
+###  [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
 
 It's a common practice to return errors (or other success messages) using HTTP status codes. While the general return type of an operation is defined in the [@Operation](#operation), the rest of the return codes should be described using these annotations.
 
-The `@ApiResponse` describes a concrete possible response. It cannot be used directly on the method or class/interface and needs to be included in the array value of `@ApiResponses` (whether there's one response or more).
+The `@ApiResponse` describes a concrete possible response. It cannot be used directly on the method or class/interface and needs to be included in the array value of responses inside the @Operation Annotation (whether there's one response or more).
 
 If the response is accompanied with a body, the body model can be described as well (one model per response).
 
@@ -134,86 +134,75 @@ If the response is accompanied with a body, the body model can be described as w
 
 In swagger-core 1.5.X, you can also add description of response headers as seen in the example above.
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@ApiResponses](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
 
-### [@Authorization](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/AuthorizationScope.html)
+### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html)
 
-These annotations are used as input to [@Api](#api) and [@Operation](#operation) only, and not directly on the resources and operations. Once you've declared and configured which authorization schemes you support in your API, you can use these annotation to note which authorization scheme is required on a resource or a specific operation. The `@AuthorizationScope` is specific to the case of an OAuth2 authorization scheme where you may want to specify specific supported scopes.
+There's no need to declare an annotation for inside parameters, it extracts implicitly from the JAX-RS annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@Parameter` can be used to add more details on the parameters or change the values as they are read from the code.
 
-The @Authorization and @AuthorizationScope translate to the [Security Requirement Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#securityRequirementObject).
-
-The behavior between the implementations (JAX-RS, Servlets or otherwise) is the same:
-```java
-  @Operation(value = "Add a new pet to the store",
-    authorizations = {
-      @Authorization(
-          value="petoauth",
-          scopes = { @AuthorizationScope(scope = "add:pet") }
-          )
-    }
-  )
-  public Response addPet(...) {...}
-```
-
-In this case we declare that the `addPet` operation uses the `petoauth` authorization scheme (we'll assume it is an OAuth2 authorization scheme). Then using the `@AuthorizationScope` we fine-tune the definition by saying it requires the `add:pet` scope. As mentioned above, you can see that `@AuthorizationScope` is used as an input to `@Authorization`, and that in turn is used as input to `@Operation`. Remember, these annotations can only be used as input to `@Api` and `@Operation`. Using any of them directly on a class or a method will be ignored.
-
-The output would be:
-```js
-"security": [
-  {
-    "petoauth": [
-      "add:pet"
-    ]
-  }
-]
-```
-
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@Authorization](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/AuthorizationScope.html))**.
-
-### [@ApiParam](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiParam.html)
-
-The `@Parameter` is used solely with the JAX-RS parameter annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@Parameter` can be used to add more details on the parameters or change the values as they are read from the code.
-
-In the Swagger Specification, this translates to the [Parameter Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#parameterObject).
+In the Swagger Specification, this translates to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#parameterObject).
 
 The OpenAPI will pick up the `value()` of these annotations and use them as the parameter name, and based on the the annotation it will also set the parameter type.
 
-Swagger will also use the value of `@DefaultValue` as the default value property if one exists.
-
 ```java
- @Path("/{username}")
- @Operation(value = "Updated user",
-    notes = "This can only be done by the logged in user.")
-public Response updateUser(
-      @ApiParam(value = "name that need to be updated", required = true) @PathParam("username") String username,
-      @ApiParam(value = "Updated user object", required = true) User user) {...}
+  @Operation(
+                 operationId = "subscribe",
+                 description = "subscribes a client to updates relevant to the requestor's account, as " +
+                         "identified by the input token.  The supplied url will be used as the delivery address for response payloads",
+                 parameters = {
+                         @Parameter(in = "path", name = "subscriptionId", required = true,
+                                 schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class), style = "simple"),
+                         @Parameter(in = "query", name = "formId", required = true,
+                                 schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
+                         @Parameter(in = "query", name = "explodeFalse", required = true, explode = Explode.FALSE,
+                                 schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
+                         @Parameter(in = "query", name = "explodeTrue", required = true, explode = Explode.TRUE,
+                                 schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
+                         @Parameter(in = "query", name = "explodeAvoiding", required = true, explode = Explode.TRUE,
+                                 schema = @Schema(
+                                         type = "int",
+                                         format = "id",
+                                         description = "the generated id",
+                                         readOnly = true
+                                 ))
+                 })
 ```
 
 Here we have two parameters. The first, `username` which is a part of the path. The second is the body, in this case a User object. Note that both parameters have the `required` property set to `true`. For the @PathParam, this is redundant as it is mandatory by default and cannot be overridden.
 
 The output would be:
 ```js
- "parameters": [
-  {
-    "name": "username",
-    "in": "path",
-    "description": "name that need to be deleted",
-    "required": true,
-    "type": "string"
-  },
-  {
-    "in": "body",
-    "name": "body",
-    "description": "Updated user object",
-    "required": true,
-    "schema": {
-      "$ref": "#/definitions/User"
-    }
-  }
-]
+/test:
+    post:
+      description: subscribes a client to updates relevant to the requestor
+      operationId: subscribe
+parameters:
+     - name: subscriptionId
+       in: path
+       required: true
+       style: simple
+     - name: formId
+       in: query
+       required: true
+     - name: explodeFalse
+       in: query
+       required: true
+       explode: false
+     - name: explodeTrue
+       in: query
+       required: true
+       explode: true
+     - name: explodeAvoiding
+       in: query
+       required: true
+       schema:
+         type: int
+         description: the generated id
+         format: id
+         readOnly: true
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiParam.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html).**
 
 ### [@ApiImplicitParam](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParams.html)
 
@@ -222,68 +211,116 @@ You may wish you describe operation parameters manually. This can be for various
 * Wanting to hide a parameter as it is defined and override it with a completely different definition.
 * Describe a parameter that is used by a filter or another resource prior to reaching the JAX-RS implementation.
 
-Since there can be several parameters to be included, the `@ApiImplicitParams` allows for multiple `@ApiImplicitParam` definitions.
+Since there can be several parameters to be included, the `@Parameters` allows for multiple `@Parameter` definitions.
 
-In the Swagger Specification, these translate to the [Parameter Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#parameterObject).
+In the OpenAPI Specification, these translate to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#parameterObject).
 
 When defining parameters implicitly, it's important to set `name`, `dataType` and `paramType` for Swagger's definitions to be proper.
 
 ```java
- @ApiImplicitParams({
-    @ApiImplicitParam(name = "name", value = "User's name", required = true, dataType = "string", paramType = "query"),
-    @ApiImplicitParam(name = "email", value = "User's email", required = false, dataType = "string", paramType = "query"),
-    @ApiImplicitParam(name = "id", value = "User ID", required = true, dataType = "long", paramType = "query")
-  })
- public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {...}
+@Operation(
+               operationId = "subscribe",
+               description = "subscribes a client to updates relevant to the requestor's account, as " +
+                       "identified by the input token.  The supplied url will be used as the delivery address for response payloads",
+               parameters = {
+                       @Parameter(in = "path", name = "subscriptionId", required = true,
+                               schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class), style = "simple"),
+                       @Parameter(in = "query", name = "formId", required = true,
+                               schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
+                       @Parameter(in = "query", name = "explodeFalse", required = true, explode = Explode.FALSE,
+                               schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
+                       @Parameter(in = "query", name = "explodeTrue", required = true, explode = Explode.TRUE,
+                               schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
+                       @Parameter(in = "query", name = "explodeAvoiding", required = true, explode = Explode.TRUE,
+                               schema = @Schema(
+                                       type = "int",
+                                       format = "id",
+                                       description = "the generated id",
+                                       readOnly = true
+                               ))
+               })
+               public Response subscribe(...) { ... }
 ```
 
 In the above sample we can see a Servlet definition with several parameters. The `dataType` can be either a primitive or a class name. The `paramType` can be any of the parameter types that are supported by Swagger (refer to the javadocs or the spec for further details).
 
 ```js
- "parameters": [
-  {
-    "name": "name",
-    "description": "User's name",
-    "required": true,
-    "type": "string",
-    "in": "query"
-  },
-  {
-    "name": "email",
-    "description": "User's email",
-    "required": false,
-    "type": "string",
-    "in": "query"
-  },
-  {
-    "name": "id",
-    "description": "User ID",
-    "required": true,
-    "type": "integer",
-    "format": "int64",
-    "in": "query"
-  }
-]
+/test:
+    post:
+      description: subscribes a client to updates relevant to the requestor
+      operationId: subscribe
+parameters:
+     - name: subscriptionId
+       in: path
+       required: true
+       style: simple
+     - name: formId
+       in: query
+       required: true
+     - name: explodeFalse
+       in: query
+       required: true
+       explode: false
+     - name: explodeTrue
+       in: query
+       required: true
+       explode: true
+     - name: explodeAvoiding
+       in: query
+       required: true
+       schema:
+         type: int
+         description: the generated id
+         format: id
+         readOnly: true
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@ApiImplicitParam](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParams.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs ([@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html), [@Parameters](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameters.html))**.
 
-### [@ResponseHeader](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ResponseHeader.html)
+### [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
 
-If you want to describe a response header, you can simply add it to your [@Operation](#operation) or [@ApiResponse](#apiresponses-apiresponse), while supplying the name of the header, a description and a type.
+If you want to describe a response header, you can simply add it to your [@Operation](#operation) or [@ApiResponse](#apiresponses), while supplying the name of the header, a description and a type.
 
 For example, in a given response, it would look as follows:
 
 ```java
-  @ApiResponses(value = {
-      @ApiResponse(code = 400, message = "Invalid ID supplied",
-                   responseHeaders = @ResponseHeader(name = "X-Rack-Cache", description = "Explains whether or not a cache was used", response = Boolean.class)),
-      @ApiResponse(code = 404, message = "Pet not found") })
+@Operation(summary = "Find pet by ID",
+         description = "Returns a pet when 0 < ID <= 10.  ID > 10 or nonintegers will simulate API error conditions",
+         responses = {
+                 @ApiResponse(description = "The pet", content = @Content(
+                         schema = @Schema(implementation = Pet.class)
+                 )),
+                 @ApiResponse(responseCode = "400", description = "Invalid ID supplied"),
+                 @ApiResponse(responseCode = "404", description = "Pet not found")
+         })
   public Response getPetById(...) {...}
 ```
 
+The json response is:
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ResponseHeader.html).**
+```js
+/pet/{petId}:
+   get:
+     summary: Find pet by ID
+     description: Returns a pet when 0 < ID <= 10.  ID > 10 or nonintegers will simulate API error conditions
+     operationId: getPetById
+     responses:
+       default:
+         description: The pet
+         content:
+           application/json:
+             schema:
+               $ref: '#/components/schemas/Pet'
+           application/xml:
+             schema:
+               $ref: '#/components/schemas/Pet'
+       400:
+         description: Invalid ID supplied
+       404:
+         description: Pet not found
+```
+
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html).**
 
 ## Model Declaration
 
