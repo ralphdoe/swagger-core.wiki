@@ -1,6 +1,8 @@
-# Swagger-Core Open API Specification Annotations
+# Open API Specification Annotations
 
-In order to generate the OpenAPI documentation, swagger-core offers a set of annotations to declare and manipulate the output. The swagger-core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
+In order to generate the OpenAPI documentation, our -core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
+
+The Annotations reader only reads methods considering 3 aspects, 1. having a @Path in the method or class, 2. Having an @Operation Annotation in the method, 3. the method needs a HTTP Method, e.g. @GET, @POST, @PUT.
 
 This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API models.
 
@@ -9,8 +11,6 @@ The documentation for each annotation is meant as an overview of its usage. Each
 At the very least:
 
 `@javax.ws.rs.Path` is required at class level (since v1.5.8) to have Swagger scan root resoure, in compliance with JAX-RS spec.
-
-Without having those two combined, no output will be generated, unless scanAllResources config option is not set, in which case also @Path annotatied classes with no @Api annotation will be scanned.
 
 Servlets require `@Parameters` to define the method parameters whereas JAX-RS based application can utilize the basic `@XxxxParam` annotations (`@QueryParam`, `@PathParam`...).
 
@@ -32,8 +32,8 @@ Name | Description
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
 [@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
 [@Parameters](#parameters) | A wrapper to allow a list of multiple Parameter objects.
-[@RequestBody](#requestBody) | RequestBody Description
-[@ApiResponse](#apiResponse) | ApiResponse Description
+[@RequestBody](#requestBody) | Represents the body of the request in each Operation
+[@ApiResponse](#apiResponse) | Represents the response of the Operation method
 [@Callback](#callback) | Callback Description
 [@Link](#link) | Link Description
 [@LinkParameters](#linkParameters) | Link Description
@@ -65,14 +65,20 @@ The `@Operation` is used to declare a single operation. An operation is consider
 
 A JAX-RS usage would be:
 ```java
- @GET
- @Path("/findByStatus")
- @Operation(
-      summary = "Finds Pets by status",
-      description = "Multiple status values can be provided with comma separated",
-      operationId = "getWithNoParameters",
-      deprecated = true)
- public Response findPetsByStatus(...) { ... }
+@GET
+   @Path("/findByStatus")
+   @Produces("application/xml")
+   @Operation(summary = "Finds Pets by status",
+           description = "Multiple status values can be provided with comma seperated strings",
+           responses = {
+                   @ApiResponse(
+                           content = @Content(mediaType = "application/json",
+                                   schema = @Schema(implementation = Pet.class))),
+                   @ApiResponse(
+                           responseCode = "400", description = "Invalid status value"
+                   )}
+   )
+   public Response findPetsByStatus(...) { ... }
 ```
 
 The `summary` of the annotation is a short description on the API. Since this is displayed in the list of operations in Swagger-UI and the location is limited in size, this should be kept short (preferably shorter than 120 characters). The `description` allows you to give significantly more details about the operations. `response` is the return type of the method. Notice that the actual method declaration returns a `Response` but that is a general-purpose JAX-RS class and not the actual response sent to the user. If the returned object is the actual result, it can be used directly instead of declaring it in the annotation. Since we want to return a list of pets, we declare that using the `responseContainer`. Keep in mind that Java has type erasure, so using generics in the return type may not be parsed properly, and the `response` should be used directly. The `@GET` JAX-RS annotation will be used as the (HTTP) `method` field of the operation, and the `@Path` would tell us the path of the operation (operations are grouped under the same path, one for each HTTP method used).
@@ -113,11 +119,17 @@ The `@ApiResponse` describes a concrete possible response. It cannot be used dir
 If the response is accompanied with a body, the body model can be described as well (one model per response).
 
 ```java
-  @ApiResponses(value = {
-      @ApiResponse(code = 400, message = "Invalid ID supplied",
-                   responseHeaders = @ResponseHeader(name = "X-Rack-Cache", description = "Explains whether or not a cache was used", response = Boolean.class)),
-      @ApiResponse(code = 404, message = "Pet not found") })
-  public Response getPetById(...) {...}
+@Operation(summary = "Finds Pets by status",
+          description = "Multiple status values can be provided with comma seperated strings",
+          responses = {
+                  @ApiResponse(
+                          content = @Content(mediaType = "application/json",
+                                  schema = @Schema(implementation = Pet.class))),
+                  @ApiResponse(
+                          responseCode = "400", description = "Invalid status value"
+                  )}
+  )
+  public Response findPetsByStatus(...){ ... }
 ```
 
 In swagger-core 1.5.X, you can also add description of response headers as seen in the example above.
@@ -160,17 +172,17 @@ The output would be:
 
 ### [@ApiParam](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiParam.html)
 
-The `@ApiParam` is used solely with the JAX-RS parameter annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@ApiParam` can be used to add more details on the parameters or change the values as they are read from the code.
+The `@Parameter` is used solely with the JAX-RS parameter annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@Parameter` can be used to add more details on the parameters or change the values as they are read from the code.
 
 In the Swagger Specification, this translates to the [Parameter Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#parameterObject).
 
-Swagger will pick up the `value()` of these annotations and use them as the parameter name, and based on the the annotation it will also set the parameter type.
+The OpenAPI will pick up the `value()` of these annotations and use them as the parameter name, and based on the the annotation it will also set the parameter type.
 
 Swagger will also use the value of `@DefaultValue` as the default value property if one exists.
 
 ```java
  @Path("/{username}")
- @ApiOperation(value = "Updated user",
+ @Operation(value = "Updated user",
     notes = "This can only be done by the logged in user.")
 public Response updateUser(
       @ApiParam(value = "name that need to be updated", required = true) @PathParam("username") String username,
@@ -495,46 +507,3 @@ which wraps the contained extension properties in a JSON object.
 ### [@ExtensionProperty](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ExtensionProperty.html)
 
 An individual property within an extension - see previous [@Extension](#extension) section for examples.
-
-## Customising the Swagger Definition
-
-If you for any reason want to customise the generated Swagger definition beyond what is possible with the annotations, you can provide the Swagger engine with a ReaderListener that provides the corresponding callbacks:
-
-```java
-public interface ReaderListener {
-
-    /**
-     * Called before the Swagger definition gets populated from scanned classes. Use this method to
-     * pre-process the Swagger definition before it gets populated.
-     *
-     * @param reader the reader used to read annotations and build the Swagger definition
-     * @param swagger the initial swagger definition
-     */
-
-    void beforeScan(Reader reader, Swagger swagger);
-
-    /**
-     * Called after a Swagger definition has been populated from scanned classes. Use this method to
-     * post-process Swagger definitions.
-     *
-     * @param reader the reader used to read annotations and build the Swagger definition
-     * @param swagger the configured Swagger definition
-     */
-
-    void afterScan(Reader reader, Swagger swagger);
-}
-```
-
-Any class found during resource scanning with this annotation will be instantiated and invoked correspondingly. For example the following class:
-
-```java
-public class BasePathModifier implements ReaderListener {
-    void beforeScan(Reader reader, Swagger swagger){}
-
-    void afterScan(Reader reader, Swagger swagger){
-        swagger.setBasePath( System.getProperty( "swagger.basepath", swagger.getBasePath() ));
-    }
-}
-```
-
-Would allow you to override the generated basePath from a system-property.
