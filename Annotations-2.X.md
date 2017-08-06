@@ -16,11 +16,10 @@ Servlets require `@Parameters` to define the method parameters whereas JAX-RS ba
 
 Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
-* [Security Annotation Overview](#security-annotation-overview)
 * [Resource API Declaration](#resource-api-declaration)
 * [Operation Declaration](#operation-declaration)
+* [Security Annotation Overview](#security-annotation-overview)
 * [Model Declaration](#model-declaration)
-* [Swagger Definition](#swagger-definition)
 * [Customising the Swagger Definition](#customising-the-swagger-definition)
 
 **For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs) are available as well.**
