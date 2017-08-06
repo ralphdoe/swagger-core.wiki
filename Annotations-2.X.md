@@ -363,58 +363,20 @@ The output of it would be:
 
 **For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModelProperty.html).**
 
-## Swagger Definition
-
-### [@SwaggerDefinition](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SwaggerDefinition.html)
-
-The SwaggerDefinition annotation provides properties corresponding to many (but not all) top-level properties of the [Swagger](http://swagger.io/specification#swagger-object) object, allowing you to set these for your auto-generated definition. The annotation can be on any class scanned during the Swagger auto-configuration process, i.e. it does not have to be on a JAX-RS API class but could just be on a marker/config interface, for example:
-
-```java
-@SwaggerDefinition(
-        info = @Info(
-                description = "Gets the weather",
-                version = "V12.0.12",
-                title = "The Weather API",
-                termsOfService = "http://theweatherapi.io/terms.html",
-                contact = @Contact(
-                   name = "Rain Moore",
-                   email = "rain.moore@theweatherapi.io",
-                   url = "http://theweatherapi.io"
-                ),
-                license = @License(
-                   name = "Apache 2.0",
-                   url = "http://www.apache.org/licenses/LICENSE-2.0"
-                )
-        ),
-        consumes = {"application/json", "application/xml"},
-        produces = {"application/json", "application/xml"},
-        schemes = {SwaggerDefinition.Scheme.HTTP, SwaggerDefinition.Scheme.HTTPS},
-        tags = {
-                @Tag(name = "Private", description = "Tag used to denote operations as private")
-        },
-        externalDocs = @ExternalDocs(value = "Meteorology", url = "http://theweatherapi.io/meteorology.html")
-)
-public interface TheWeatherApiConfig {
-}
-```
-
-The properties shown above will result in the corresponding metadata to be added to the generates swagger.json / swagger.yaml file
-
-If you have multiple @SwaggerDefinition annotations they will be aggregated in the order they are found - any duplicate annotation properties will overwrite previous ones.
+## OpenAPI Metainfo
 
 ### [@Info](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html)
 
 The @Info annotation adds general metadata properties for a Swagger definition - corresponding to the [Info](http://swagger.io/specification#infoObject) object in the specification. As in the example above:
 
 ```java
-@SwaggerDefinition(
-        info = @Info(
-                description = "Gets the weather",
-                version = "V12.0.12",
-                title = "The Weather API",
-                termsOfService = "http://theweatherapi.io/terms.html",
-                ...
-        ),
+@Info(
+          title = "the title",
+          version = "0.0",
+          description = "My API",
+          license = @License(name = "Apache 2.0", url = "http://foo.bar"),
+          contact = @Contact(url = "http://gigantic-server.com", name = "Fred", email = "Fred@gigagantic-server.com")
+  )
 ...
 ```
 
@@ -425,16 +387,13 @@ See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html
 The @Contact annotation adds contact properties to the @Info section of a Swagger definition - corresponding to the [Contact](http://swagger.io/specification#contactObject) object in the specification. As in the example above:
 
 ```java
-@SwaggerDefinition(
-        info = @Info(
-                ...
-                contact = @Contact(
-                   name = "Rain Moore",
-                   email = "rain.moore@theweatherapi.io",
-                   url = "http://theweatherapi.io"
-                ),
-                ...
-        ),
+@Info(
+          title = "the title",
+          version = "0.0",
+          description = "My API",
+          license = @License(name = "Apache 2.0", url = "http://foo.bar"),
+          contact = @Contact(url = "http://gigantic-server.com", name = "Fred", email = "Fred@gigagantic-server.com")
+  )
 ...
 ```
 
@@ -445,14 +404,13 @@ See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html
 The @License annotation adds license properties to the @Info section of a Swagger definition - corresponding to the [License](http://swagger.io/specification#licenseObject) object in the specification. As in the example above:
 
 ```java
-@SwaggerDefinition(
-        info = @Info(
-                ...
-                license = @License(
-                   name = "Apache 2.0",
-                   url = "http://www.apache.org/licenses/LICENSE-2.0"
-                )
-        ),
+@Info(
+          title = "the title",
+          version = "0.0",
+          description = "My API",
+          license = @License(name = "Apache 2.0", url = "http://foo.bar"),
+          contact = @Contact(url = "http://gigantic-server.com", name = "Fred", email = "Fred@gigagantic-server.com")
+  )
 ...
 ```
 
