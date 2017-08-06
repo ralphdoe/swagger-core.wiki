@@ -138,73 +138,42 @@ In swagger-core 1.5.X, you can also add description of response headers as seen 
 
 ### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html)
 
-There's no need to declare an annotation for inside parameters, it extracts implicitly from the JAX-RS annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@Parameter` can be used to add more details on the parameters or change the values as they are read from the code.
+In the previous version of the Annotations we could see two scenarios and two group of Parameters related with Annotations as well, the first one was the @ApiParam, the other was the @ApiImplicitParam. The @ApiParam
 
-In the Swagger Specification, this translates to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#parameterObject).
+You can declare inside the methods with the @Parameter annotations, it extracts implicitly from the JAX-RS annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@Parameter` can be used to add more details on the parameters or change the values as they are read from the code.
+
+In the OpenAPI Specification, this translates to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#parameterObject).
 
 The OpenAPI will pick up the `value()` of these annotations and use them as the parameter name, and based on the the annotation it will also set the parameter type.
 
 ```java
-  @Operation(
-                 operationId = "subscribe",
-                 description = "subscribes a client to updates relevant to the requestor's account, as " +
-                         "identified by the input token.  The supplied url will be used as the delivery address for response payloads",
-                 parameters = {
-                         @Parameter(in = "path", name = "subscriptionId", required = true,
-                                 schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class), style = "simple"),
-                         @Parameter(in = "query", name = "formId", required = true,
-                                 schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
-                         @Parameter(in = "query", name = "explodeFalse", required = true, explode = Explode.FALSE,
-                                 schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
-                         @Parameter(in = "query", name = "explodeTrue", required = true, explode = Explode.TRUE,
-                                 schema = @Schema(implementation = ParametersTest.SubscriptionResponse.class)),
-                         @Parameter(in = "query", name = "explodeAvoiding", required = true, explode = Explode.TRUE,
-                                 schema = @Schema(
-                                         type = "int",
-                                         format = "id",
-                                         description = "the generated id",
-                                         readOnly = true
-                                 ))
-                 })
+public Response getPetById(
+           @Parameter(description = "ID of pet that needs to be fetched"/*, _enum = "range[1,10]"*/, required = true)
+           @PathParam("petId") Long petId) throws io.swagger.jaxrs2.resources.exception.NotFoundException {
 ```
 
 Here we have two parameters. The first, `username` which is a part of the path. The second is the body, in this case a User object. Note that both parameters have the `required` property set to `true`. For the @PathParam, this is redundant as it is mandatory by default and cannot be overridden.
 
 The output would be:
 ```js
-/test:
-    post:
-      description: subscribes a client to updates relevant to the requestor
-      operationId: subscribe
-parameters:
-     - name: subscriptionId
-       in: path
-       required: true
-       style: simple
-     - name: formId
-       in: query
-       required: true
-     - name: explodeFalse
-       in: query
-       required: true
-       explode: false
-     - name: explodeTrue
-       in: query
-       required: true
-       explode: true
-     - name: explodeAvoiding
-       in: query
-       required: true
-       schema:
-         type: int
-         description: the generated id
-         format: id
-         readOnly: true
+/pet/{petId}:
+    get:
+      summary: Find pet by ID
+      description: Returns a pet when 0 < ID <= 10.  ID > 10 or nonintegers will simulate API error conditions
+      operationId: getPetById
+      parameters:
+      - name: petId
+        in: path
+        description: ID of pet that needs to be fetched
+        required: true
+        schema:
+          type: integer
+          format: int64
 ```
 
 **For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html).**
 
-### [@ApiImplicitParam](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParams.html)
+### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html), [@Parameters](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameters.html)
 
 You may wish you describe operation parameters manually. This can be for various reasons, for example:
 * Using Servlets which don't use JAX-RS annotations.
