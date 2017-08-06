@@ -345,56 +345,7 @@ responses:
                 $ref: '#/components/schemas/Pet'
 ```
 
-You can also use `@ApiModel` to implement model composition, by specifying subtypes like:
-
-```
-@ApiModel(value = "Pet", subTypes = {Cat.class})
-public class Pet {
-
-}
-```
-
-An example of this scenario is available in swagger-samples:
-
-https://github.com/swagger-api/swagger-samples/blob/master/java/java-jaxrs/src/main/java/io/swagger/sample/model/Pet.java
-
-
-https://github.com/swagger-api/swagger-samples/blob/master/java/java-jaxrs/src/main/java/io/swagger/sample/model/Vehicle.java
-
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModel.html).**
-
-### [@ApiModelProperty](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModelProperty.html)
-
-While swagger-core will introspect fields and setters/getters, it will also read and process JAXB annotations. The `@ApiModelProperty` allows controlling Swagger-specific definitions such as allowed values, and additional notes. It also offers additional filtering properties in case you want to hide the property in certain scenarios.
-
-```java
-  @ApiModelProperty(value = "pet status in the store", allowableValues = "available,pending,sold")
-  public String getStatus() {
-    return status;
-  }
-```
-
-This is a simple example of adding a short description to the model property. It can also be observed that while `status` is a String, we document it as having only three possible values.
-
-The output of it would be:
-```js
-  "properties": {
-        ...,
-        "status": {
-          "type": "string",
-          "description": "pet status in the store",
-          "enum": [
-            "available",
-            "pending",
-            "sold"
-          ]
-        }
-      }
-```
-
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModelProperty.html).**
-
-## OpenAPI Metainfo
+## OpenAPI Info, Contact, Licence
 
 ### [@Info](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html)
 
