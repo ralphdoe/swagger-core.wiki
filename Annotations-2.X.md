@@ -293,27 +293,58 @@ The json response is:
 
 ## Model Declaration
 
-### [@ApiModel](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModel.html)
+### [@Schema](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Schema.html)
 
-Swagger-core builds the model definitions based on the references to them throughout the API introspection. The `@ApiModel` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
+Swagger-core builds the model definitions based on the references to them throughout the API introspection. The `@Schema` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
+The Schema Object allows the definition of input and output data types. These types can be objects, but also primitives and arrays. This object is an extended subset of the JSON Schema Specification.
 
-This translates to the [Schema Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#schemaObject) in the Swagger Specification.
+This translates to the [Schema Object](https://github.com/swagger-api/swagger-spec/blob/master/versions/2.0.md#schemaObject) in the OpenAPI Specification.
 
-At its basic functionality, you an use `@ApiModel` to change the name of the model and add a description to it:
+At its basic functionality, you an use `@Schema` to change the name of the model and add a description to it, it can be builded in two ways, the manual one:
 ```java
-@ApiModel(value="DifferentModel", description="Sample model for the documentation")
-class OriginalModel {...}
-```
-Here we change the name of the model from OriginalModel to DifferentModel.
+public SimpleResponse getSimpleResponseWithParameters(
+               @Schema(
+                       description = "a GUID for the user in uuid-v4 format",
+                       required = true,
+                       format = "uuid",
+                       pattern = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
-The output would be:
-```js
- "DifferentModel": {
-      "description": "Sample model for the documentation",
-      .
-      .
-  }
+               @QueryParam("id") String id,
+               @HeaderParam("x-authorized-by") String[] auth) {
+           return null;
+       }
 ```
+
+The output would be something like that:
+```js
+parameters:
+     - name: id
+       in: query
+       schema:
+         pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+         type: string
+         description: a GUID for the user in uuid-v4 format
+         format: uuid
+```
+
+And the extracted one with the ModelConverters, it generates a simple reference to the schemas added to the components of the OpenAPI:
+```java
+@ApiResponse(description = "Pets matching criteria",
+                           content = @Content(schema = @Schema(implementation = Pet.class))
+                   ),
+```
+
+The output would be something like that:
+```js
+responses:
+        default:
+          description: Pets matching criteria
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+```
+
 You can also use `@ApiModel` to implement model composition, by specifying subtypes like:
 
 ```
