@@ -16,11 +16,9 @@ Servlets require `@Parameters` to define the method parameters whereas JAX-RS ba
 
 Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
-* [Resource API Declaration](#resource-api-declaration)
 * [Operation Declaration](#operation-declaration)
 * [Security Annotation Overview](#security-annotation-overview)
 * [Model Declaration](#model-declaration)
-* [Customising the Swagger Definition](#customising-the-swagger-definition)
 
 **For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs) are available as well.**
 
@@ -34,7 +32,7 @@ Name | Description
 [@RequestBody](#requestBody) | Represents the body of the request in each Operation
 [@ApiResponse](#apiResponse) | Represents the response of the Operation method
 [@Callback](#callback) | Callback Description
-[@Link](#link) | Link Description
+[@Link](#link) | Represents a possible design-time link for a response.
 [@LinkParameters](#linkParameters) | Link Description
 [@Content](#content) | Provides schema and examples for a particular media type.
 [@Schema](#schema) |  Allows the definition of input and output data
@@ -51,10 +49,10 @@ Name | Description
 
 Name | Description
 --- | ---
-[@SecurityRequirement](#securityRequirement) | Security Requirement Description
-[@SecurityScheme](#securityScheme) | Security Scheme Description
-[@OAuthFlow](#oAuthFlow) | OAuthFlow Description
-[@OAuthFlows](#oAuthFlows) | OAuthFlows Description
+[@SecurityRequirement](#securityRequirement) | Lists the required security schemes to execute this operation.
+[@SecurityScheme](#securityScheme) | Defines a security scheme that can be used by the operations.
+[@OAuthFlow](#oAuthFlow) | Configuration details for a supported OAuth Flow
+[@OAuthFlows](#oAuthFlows) | Allows configuration of the supported OAuth Flows.
 
 ## Operation Declaration
 
@@ -134,6 +132,71 @@ If the response is accompanied with a body, the body model can be described as w
 In swagger-core 1.5.X, you can also add description of response headers as seen in the example above.
 
 **For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
+
+###  [@Callback](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Callback.html)
+
+A map of possible out-of band callbacks related to the parent operation. Each value in the map is a Path Item Object that describes a set of requests that may be initiated by the API provider and the expected responses. The key value used to identify the callback object is an expression, evaluated at runtime, that identifies a URL to use for the callback operation.
+
+```java
+@Callback(
+      callbackUrlExpression = "http://$request.query.url",
+      name = "subscription",
+      operation =
+      @Operation(
+              method = "post",
+              description = "payload data will be sent",
+              parameters = {
+                      @Parameter(in = "path", name = "subscriptionId", required = true,
+                              schema = @Schema(
+                                      type = "string",
+                                      format = "uuid",
+                                      description = "the generated UUID",
+                                      readOnly = true
+                              ))
+              },
+              responses = {
+                      @ApiResponse(
+                              responseCode = "200",
+                              description = "Return this code if the callback was received and processed successfully"
+                      ),
+                      @ApiResponse(
+                              responseCode = "205",
+                              description = "Return this code to unsubscribe from future data updates"
+                      ),
+                      @ApiResponse(
+                              responseCode = "default",
+                              description = "All other response codes will disable this callback subscription"
+                      )
+              }))
+```
+
+The output would be:
+```js
+callbacks:
+  subscription:
+    http://$request.query.url:
+      post:
+        description: payload data will be sent
+        parameters:
+        - name: subscriptionId
+          in: path
+          required: true
+          schema:
+            type: string
+            description: the generated UUID
+            format: uuid
+            readOnly: true
+        responses:
+          200:
+            description: Return this code if the callback was received and processed successfully
+          205:
+            description: Return this code to unsubscribe from future data updates
+          default:
+            description: All other response codes will disable
+```
+
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Callback.html))**.
+
 
 ### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html)
 
@@ -293,7 +356,6 @@ The json response is:
 ### [@Content](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Content.html)
 
 The content  object is a container and it provides schema and examples for a particular media type.
-
 
 At its basic functionality, you an use `@Content` in several parts:
 ```java
