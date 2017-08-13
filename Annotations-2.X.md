@@ -27,10 +27,10 @@ Table of contents:
 Name | Description
 --- | ---
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
-[@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
 [@RequestBody](#requestBody) | Represents the body of the request in each Operation
 [@ApiResponse](#apiResponse) | Represents the response of the Operation method
-[@Callback](#callback) | Callback Description
+[@Callback](#callback) | Describes a set of requests
+[@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
 [@Link](#link) | Represents a possible design-time link for a response.
 [@LinkParameters](#linkParameters) | Link Description
 [@Content](#content) | Provides schema and examples for a particular media type.
