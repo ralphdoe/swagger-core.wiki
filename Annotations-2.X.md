@@ -104,8 +104,56 @@ The output would be:
       .
 ```
 
+The output would be:
+```js
+    "/pet/findByStatus": {
+  "get": {
+    "tags": [
+      "pet"
+    ],
+    "summary": "Finds Pets by status",
+    "description": "Multiple status values can be provided with comma seperated strings",
+    "responses": {
+      "200": {
+        "description": "successful operation",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Pet"
+          }
+        }
+      },
+      .
+      .
+      .
+```
+
 
 **For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiOperation.html).**
+
+###  [@RequestBody](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html)
+
+Describes a single request body.
+
+If there's a Parameter with no JAX-RS annotation (@QueryParam, @HeaderParam, @BeanParam), and is a complex object it automatically adds the schema type of the parameter as a request body.This happens only when the http method is associated with the @PUT or @POST verb.
+
+```java
+public Response addPet(
+        @Parameter(description = "Pet object that needs to be added to the store", required = true) Pet pet) { ... }
+```
+
+The output would be:
+```js
+      requestBody:
+        description: Pet object that needs to be added to the store
+          content:
+            application/json:
+             schema:
+              $ref: '#/components/schemas/Pet'
+          required: true
+```
+
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
 
 ###  [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
 
@@ -127,6 +175,28 @@ If the response is accompanied with a body, the body model can be described as w
                   )}
   )
   public Response findPetsByStatus(...){ ... }
+```
+
+If there's no @ApiResponse in the @Operation annotation, there will be a default response with the return Type of the method.
+
+```java
+@GET
+       @Operation(description = "returns a value")
+       @Path("/findAll")
+       public SimpleResponse getSimpleResponseWithParameters(...){ ... }
+```
+
+In this case the response would be:
+
+```js
+
+responses:
+  default:
+    description: no description
+    content:
+      '*/*':
+        schema:
+          $ref: '#/components/schemas/SimpleResponse'
 ```
 
 In swagger-core 1.5.X, you can also add description of response headers as seen in the example above.
@@ -195,8 +265,7 @@ callbacks:
             description: All other response codes will disable
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Callback.html))**.
-
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@Callback](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Callback.html))**.
 
 ### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html)
 
@@ -307,51 +376,6 @@ parameters:
 ```
 
 **For further details about this annotation, usage and edge cases, check out the javadocs ([@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html), [@Parameters](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameters.html))**.
-
-### [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
-
-If you want to describe a response header, you can simply add it to your [@Operation](#operation) or [@ApiResponse](#apiresponses), while supplying the name of the header, a description and a type.
-
-For example, in a given response, it would look as follows:
-
-```java
-@Operation(summary = "Find pet by ID",
-         description = "Returns a pet when 0 < ID <= 10.  ID > 10 or nonintegers will simulate API error conditions",
-         responses = {
-                 @ApiResponse(description = "The pet", content = @Content(
-                         schema = @Schema(implementation = Pet.class)
-                 )),
-                 @ApiResponse(responseCode = "400", description = "Invalid ID supplied"),
-                 @ApiResponse(responseCode = "404", description = "Pet not found")
-         })
-  public Response getPetById(...) {...}
-```
-
-The json response is:
-
-```js
-/pet/{petId}:
-   get:
-     summary: Find pet by ID
-     description: Returns a pet when 0 < ID <= 10.  ID > 10 or nonintegers will simulate API error conditions
-     operationId: getPetById
-     responses:
-       default:
-         description: The pet
-         content:
-           application/json:
-             schema:
-               $ref: '#/components/schemas/Pet'
-           application/xml:
-             schema:
-               $ref: '#/components/schemas/Pet'
-       400:
-         description: Invalid ID supplied
-       404:
-         description: Pet not found
-```
-
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html).**
 
 ### [@Content](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Content.html)
 
@@ -538,3 +562,108 @@ which wraps the contained extension properties in a JSON object.
 ### [@ExtensionProperty](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ExtensionProperty.html)
 
 An individual property within an extension - see previous [@Extension](#extension) section for examples.
+
+###  [@SecurityScheme](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityScheme.html)
+
+Defines a security scheme that can be used by the operations. Supported schemes are HTTP authentication, an API key (either as a header or as a query parameter), OAuth2's common flows (implicit, password, application and access code) as defined in RFC6749, and OpenID Connect Discovery.
+
+```java
+@SecurityScheme(name = "myOauth2Security",
+           type = "oauth2",
+           in = "header",
+           flows = @OAuthFlows(
+                   implicit = @OAuthFlow(authorizationUrl = "http://url.com/auth",
+                           scopes = @Scopes(name = "write:pets", description = "modify pets in your account"))))
+   static class OAuth2SchemeOnClass { ... }
+```
+
+The output would be:
+```js
+components:
+  securitySchemes:
+    myOauth2Security:
+      type: oauth2
+      name: myOauth2Security
+      in: header
+      flows:
+        implicit:
+          authorizationUrl: http://url.com/auth
+          scopes:
+            name: write:pets
+            description: modify pets in your account
+```
+
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@SecurityScheme](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityScheme.html))**.
+
+###  [@SecurityRequirement](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityRequirement.html)
+
+Lists the required security schemes to execute this operation. The name used for each property MUST correspond to a security scheme declared in the Security Schemes under the Components Object.
+
+Security Requirement Objects that contain multiple schemes require that all schemes MUST be satisfied for a request to be authorized. This enables support for scenarios where multiple query parameters or HTTP headers are required to convey security information.
+
+When a list of Security Requirement Objects is defined on the Open API object or Operation Object, only one of Security Requirement Objects in the list needs to be satisfied to authorize the request.
+
+
+```java
+@SecurityScheme(name = "myOauth2Security",
+        type = "oauth2",
+        in = "header",
+        flows = @OAuthFlows(
+                implicit = @OAuthFlow(authorizationUrl = "http://url.com/auth",
+                        scopes = @Scopes(name = "write:pets", description = "modify pets in your account"))))
+static class SecurityRequirementOnClass {
+    @Operation(description = "operation")
+    @SecurityRequirement(name = "myOauth2Security", scopes = "write: read")
+    @GET
+    @Path("/")
+    public Response getResponse(){
+        return null;
+    }
+}
+```
+
+The output would be:
+```js
+openapi: 3.0.0
+paths:
+  /:
+    get:
+      description: operation
+      operationId: getResponse
+      responses:
+        default:
+          description: no description
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Response'
+      security:
+      - myOauth2Security:
+        - 'write: read'
+components:
+  schemas:
+    Response:
+      type: object
+      properties:
+        context:
+          type: object
+          additionalProperties: {}
+        cancelled:
+          type: boolean
+        done:
+          type: boolean
+  securitySchemes:
+    myOauth2Security:
+      type: oauth2
+      name: myOauth2Security
+      in: header
+      flows:
+        implicit:
+          authorizationUrl: http://url.com/auth
+          scopes:
+            name: write:pets
+            description: modify pets in your account
+
+```
+
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@SecurityScheme](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityRequirement.html))**.
