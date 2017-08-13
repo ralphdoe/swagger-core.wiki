@@ -130,7 +130,7 @@ The output would be:
 
 **For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiOperation.html).**
 
-###  [@RequestBody](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html)
+### [@RequestBody](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html)
 
 Describes a single request body.
 
@@ -152,9 +152,9 @@ The output would be:
           required: true
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@RequestBody](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html))**.
 
-###  [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
+### [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
 
 It's a common practice to return errors (or other success messages) using HTTP status codes. While the general return type of an operation is defined in the [@Operation](#operation), the rest of the return codes should be described using these annotations.
 
@@ -202,7 +202,7 @@ In swagger-core 1.5.X, you can also add description of response headers as seen 
 
 **For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
 
-###  [@Callback](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Callback.html)
+### [@Callback](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Callback.html)
 
 A map of possible out-of band callbacks related to the parent operation. Each value in the map is a Path Item Object that describes a set of requests that may be initiated by the API provider and the expected responses. The key value used to identify the callback object is an expression, evaluated at runtime, that identifies a URL to use for the callback operation.
 
