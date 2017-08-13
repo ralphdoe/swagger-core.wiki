@@ -28,7 +28,6 @@ Name | Description
 --- | ---
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
 [@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
-[@Parameters](#parameters) | A wrapper to allow a list of multiple Parameter objects.
 [@RequestBody](#requestBody) | Represents the body of the request in each Operation
 [@ApiResponse](#apiResponse) | Represents the response of the Operation method
 [@Callback](#callback) | Callback Description
@@ -269,7 +268,7 @@ callbacks:
 
 ### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html)
 
-In the previous version of the Annotations we could see two scenarios and two group of Parameters related with Annotations as well, the first one was the @ApiParam, the other was the @ApiImplicitParam. The @ApiParam
+In the previous version of the Annotations we could see two scenarios and two group of Parameters related with Annotations as well, the first one was the @ApiParam, the other was the @ApiImplicitParam.
 
 You can declare inside the methods with the @Parameter annotations, it extracts implicitly from the JAX-RS annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@Parameter` can be used to add more details on the parameters or change the values as they are read from the code.
 
@@ -304,7 +303,7 @@ The output would be:
 
 **For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html).**
 
-### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html), [@Parameters](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameters.html)
+### Parameters
 
 You may wish you describe operation parameters manually. This can be for various reasons, for example:
 * Using Servlets which don't use JAX-RS annotations.
@@ -562,6 +561,8 @@ which wraps the contained extension properties in a JSON object.
 ### [@ExtensionProperty](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ExtensionProperty.html)
 
 An individual property within an extension - see previous [@Extension](#extension) section for examples.
+
+## Security Definition
 
 ###  [@SecurityScheme](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityScheme.html)
 
