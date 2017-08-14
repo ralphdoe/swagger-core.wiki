@@ -81,52 +81,37 @@ The `summary` of the annotation is a short description on the API. Since this is
 
 The output would be:
 ```js
-    "/pet/findByStatus": {
-  "get": {
-    "tags": [
-      "pet"
-    ],
-    "summary": "Finds Pets by status",
-    "description": "Multiple status values can be provided with comma seperated strings",
-    "responses": {
-      "200": {
-        "description": "successful operation",
-        "schema": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/Pet"
-          }
-        }
-      },
-      .
-      .
-      .
+/pet/findByStatus:
+    get:
+      summary: Finds Pets by status
+      description: Multiple status values can be provided with comma seperated strings
+      operationId: findPetsByStatus
+      parameters:
+      - name: status
+        in: query
+        description: Status values that need to be considered for filter
+        required: true
+        schema:
+          type: string
+      - name: skip
+        in: query
+        schema:
+          type: integer
+          format: int32
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          format: int32
+      responses:
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+        400:
+          description: Invalid status value
 ```
-
-The output would be:
-```js
-    "/pet/findByStatus": {
-  "get": {
-    "tags": [
-      "pet"
-    ],
-    "summary": "Finds Pets by status",
-    "description": "Multiple status values can be provided with comma seperated strings",
-    "responses": {
-      "200": {
-        "description": "successful operation",
-        "schema": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/Pet"
-          }
-        }
-      },
-      .
-      .
-      .
-```
-
 
 **For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiOperation.html).**
 
@@ -306,7 +291,7 @@ The output would be:
 ### Parameters
 
 You may wish you describe operation parameters manually. This can be for various reasons, for example:
-* Using Servlets which don't use JAX-RS annotations.
+* Using Servlets which do not use JAX-RS annotations.
 * Wanting to hide a parameter as it is defined and override it with a completely different definition.
 * Describe a parameter that is used by a filter or another resource prior to reaching the JAX-RS implementation.
 
@@ -409,14 +394,13 @@ The Schema Object allows the definition of input and output data types. These ty
 This translates to the [Schema Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#schema) in the OpenAPI Specification.
 
 At its basic functionality, you an use `@Schema` to change the name of the model and add a description to it, it can be builded in two ways, the manual one:
+
 ```java
 public SimpleResponse getSimpleResponseWithParameters(
                @Schema(
                        description = "a GUID for the user in uuid-v4 format",
                        required = true,
                        format = "uuid",
-                       pattern = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
-
                @QueryParam("id") String id,
                @HeaderParam("x-authorized-by") String[] auth) {
            return null;
@@ -429,7 +413,6 @@ parameters:
      - name: id
        in: query
        schema:
-         pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
          type: string
          description: a GUID for the user in uuid-v4 format
          format: uuid
