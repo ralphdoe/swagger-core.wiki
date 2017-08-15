@@ -263,13 +263,14 @@ The OpenAPI will pick up the `value()` of these annotations and use them as the 
 
 ```java
 public Response getPetById(
-           @Parameter(description = "ID of pet that needs to be fetched"/*, _enum = "range[1,10]"*/, required = true)
-           @PathParam("petId") Long petId) throws io.swagger.jaxrs2.resources.exception.NotFoundException {
+           @Parameter(description = "ID of pet that needs to be fetched", required = true)
+           @PathParam("petId") Long petId) { ... }
 ```
 
 Here we have two parameters. The first, `username` which is a part of the path. The second is the body, in this case a User object. Note that both parameters have the `required` property set to `true`. For the @PathParam, this is redundant as it is mandatory by default and cannot be overridden.
 
 The output would be:
+
 ```js
 /pet/{petId}:
     get:
@@ -326,7 +327,7 @@ When defining parameters implicitly, it's important to set `name`, `dataType` an
                public Response subscribe(...) { ... }
 ```
 
-In the above sample we can see a Servlet definition with several parameters. The `dataType` can be either a primitive or a class name. The `paramType` can be any of the parameter types that are supported by Swagger (refer to the javadocs or the spec for further details).
+In the above sample we can see a Servlet definition with several parameters. The 'dataType' can be either a primitive or a class name. The 'paramType' can be any of the parameter types that are supported by Swagger (refer to the javadocs or the spec for further details).
 
 ```js
 /test:
