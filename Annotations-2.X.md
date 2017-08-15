@@ -32,7 +32,7 @@ Name | Description
 [@Callback](#callback) | Describes a set of requests
 [@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
 [@Link](#link) | Represents a possible design-time link for a response.
-[@LinkParameters](#linkParameters) | Link Description
+[@LinkParameters](#linkparameters) | Link Description
 [@Content](#content) | Provides schema and examples for a particular media type.
 [@Schema](#schema) |  Allows the definition of input and output data
 
@@ -42,14 +42,14 @@ Name | Description
 [@Contact](#contact) | Properties to describe the contact person for a Swagger definition
 [@License](#license) | Properties to describe the license for a Swagger definition
 [@Extension](#extension) | Adds an extension with contained properties
-[@ExtensionProperty](#extensionProperty) | Adds custom properties to an extension
+[@ExtensionProperty](#extensionproperty) | Adds custom properties to an extension
 
 ## Security Annotation Overview
 
 Name | Description
 --- | ---
-[@SecurityRequirement](#securityRequirement) | Lists the required security schemes to execute this operation.
-[@SecurityScheme](#securityScheme) | Defines a security scheme that can be used by the operations.
+[@SecurityRequirement](#securityrequirement) | Lists the required security schemes to execute this operation.
+[@SecurityScheme](#securityscheme) | Defines a security scheme that can be used by the operations.
 [@OAuthFlow](#oAuthFlow) | Configuration details for a supported OAuth Flow
 [@OAuthFlows](#oAuthFlows) | Allows configuration of the supported OAuth Flows.
 
