@@ -27,8 +27,8 @@ Table of contents:
 Name | Description
 --- | ---
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
-[@RequestBody](#requestBody) | Represents the body of the request in each Operation
-[@ApiResponse](#apiResponse) | Represents the response of the Operation method
+[@RequestBody](#requestbody) | Represents the body of the request in each Operation
+[@ApiResponse](#apiresponse) | Represents the response of the Operation method
 [@Callback](#callback) | Describes a set of requests
 [@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
 [@Link](#link) | Represents a possible design-time link for a response.
@@ -137,7 +137,7 @@ The output would be:
           required: true
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs, [@RequestBody](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html))**.
+**For further details about this annotation, usage and edge cases, check out the, [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html))**.
 
 ### [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
 
