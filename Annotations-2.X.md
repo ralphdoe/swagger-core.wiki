@@ -119,7 +119,9 @@ The output would be:
 
 Describes a single request body.
 
-If there's a Parameter with no JAX-RS annotation (@QueryParam, @HeaderParam, @BeanParam), and is a complex object it automatically adds the schema type of the parameter as a request body.This happens only when the http method is associated with the @PUT or @POST verb.
+If there's a Parameter with no JAX-RS annotation (@QueryParam, @HeaderParam, @BeanParam),it automatically adds the parameter as a request body.This happens only when the http method is associated with the @PUT or @POST verb.
+
+If there's more than one parameter without annotations, like the case mentioned above, it only takes the first one as a RequestBody, the others are just excluded from RequestBody or Parameters.
 
 ```java
 public Response addPet(
@@ -135,6 +137,48 @@ The output would be:
              schema:
               $ref: '#/components/schemas/Pet'
           required: true
+```
+
+We can add more information about the request body with the @RequestBody annotation like this example:
+
+```java
+@POST
+        @Path("/user")
+        @Operation(summary = "Create user",
+                description = "This can only be done by the logged in user.")
+        public Response methodWithRequestBodyAndTwoParameters(
+                @RequestBody(description = "Created user object", required = true,
+                        content = @Content(
+                                schema = @Schema(implementation = User.class))) User user,
+                @QueryParam("name") String name, @QueryParam("code") String code)
+                { ... }
+```
+
+The output would be:
+```js
+  post:
+      summary: Create user
+        description: This can only be done by the logged in user.
+        operationId: methodWithRequestBodyAndTwoParameters
+      parameters:
+      - name: name
+        in: query
+        schema:
+        type: string
+      - name: code
+        in: query
+        schema:
+        type: string
+      requestBody:
+        description: Created user object
+        content:
+        '*/*':
+          schema:
+            $ref: '#/components/schemas/User'
+            required: true
+      responses:
+        default:
+          description: no description
 ```
 
 **For further details about this annotation, usage and edge cases, check out the, [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html))**.
