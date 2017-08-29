@@ -181,6 +181,36 @@ The output would be:
           description: no description
 ```
 
+The @RequestBody might be affected by the @Consumes annotation, for every type described in this annotation there will be a mediaType associated in the RequestBody content.
+```java
+@POST
+       @Path("/pet")
+       @Operation(summary = "Create pet",
+               description = "Creating pet.")
+       @Consumes({"application/json", "application/xml"})
+       public Response methodWithTwoRequestBodyWithoutAnnotationAndTwoConsumes(
+               Pet pet, User user) { .. }
+```
+
+The output would be:
+```js
+post:
+  summary: Create pet
+  description: Creating pet.
+  operationId: methodWithTwoRequestBodyWithoutAnnotationAndTwoConsumes
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/Pet'
+      application/xml:
+        schema:
+          $ref: '#/components/schemas/Pet'
+  responses:
+    default:
+      description: no description
+```
+
 **For further details about this annotation, usage and edge cases, check out the, [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html))**.
 
 ### [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
@@ -228,6 +258,58 @@ responses:
 ```
 
 In swagger-core 1.5.X, you can also add description of response headers as seen in the example above.
+
+The @Produces annotation can affect the contents of this annotation, for each response type of the @Produces it will be a content type defined:
+
+```java
+@Produces({"application/json", "application/xml"})
+public class UserResource {
+  @GET
+  @Path("/login")
+  @Operation(summary = "Logs user into the system",
+          responses = {
+                  @ApiResponse(description = "Successfully logged in",
+                          content = @Content(schema = @Schema(implementation = String.class))),
+                  @ApiResponse(responseCode = "400", description = "Invalid username/password supplied")})
+  public Response loginUser( ... ){ ... }
+}
+```
+
+In this case the response would be:
+
+```js
+/user/login:
+  get:
+    summary: Logs user into the system
+    operationId: loginUser
+    parameters:
+    - name: username
+      in: query
+      description: The user name for login
+      required: true
+      schema:
+        type: string
+    - name: password
+      in: query
+      description: The password for login in clear text
+      required: true
+      schema:
+        type: string
+    responses:
+      default:
+        description: Successfully logged in
+        content:
+          application/json:
+            schema:
+              type: string
+          application/xml:
+            schema:
+              type: string
+      400:
+        description: Invalid username/password supplied
+```
+
+
 
 **For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
 
