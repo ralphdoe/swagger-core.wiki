@@ -2,7 +2,7 @@
 
 In order to generate the OpenAPI documentation, our -core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
 
-The Annotations reader only reads methods considering 3 aspects, 1. having a @Path in the method or class, 2. Having an @Operation Annotation in the method, 3. the method needs a HTTP Method, e.g. @GET, @POST, @PUT.
+The Annotations reader only reads methods considering 3 aspects, 1. having a ``@Path`` in the method or class, 2. Having an @Operation Annotation in the method, 3. the method needs a HTTP Method, e.g. @GET, @POST, @PUT.
 
 This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API models.
 
