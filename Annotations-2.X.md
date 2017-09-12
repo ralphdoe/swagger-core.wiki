@@ -10,7 +10,7 @@ The documentation for each annotation is meant as an overview of its usage. Each
 
 At the very least:
 
-`@javax.ws.rs.Path` is required at class level (since v1.5.8) to have Swagger scan root resoure, in compliance with JAX-RS spec.
+`@javax.ws.rs.Path` is required at class level (since v1.5.8) to have OpenAPI scan root resoure, in compliance with JAX-RS spec.
 
 Servlets require `@Parameters` to define the method parameters whereas JAX-RS based application can utilize the basic `@XxxxParam` annotations (`@QueryParam`, `@PathParam`...).
 
@@ -38,9 +38,9 @@ Name | Description
 
 Name | Description
 --- | ---
-[@Info](#info) | General metadata for a Swagger definition
-[@Contact](#contact) | Properties to describe the contact person for a Swagger definition
-[@License](#license) | Properties to describe the license for a Swagger definition
+[@Info](#info) | General metadata for an OpenAPI definition
+[@Contact](#contact) | Properties to describe the contact person for an OpenAPI definition
+[@License](#license) | Properties to describe the license for an OpenAPI definition
 [@Extension](#extension) | Adds an extension with contained properties
 [@ExtensionProperty](#extensionproperty) | Adds custom properties to an extension
 
@@ -427,7 +427,7 @@ Since there can be several parameters to be included, the `@Parameters` allows f
 
 In the OpenAPI Specification, these translate to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#parameterObject).
 
-When defining parameters implicitly, it's important to set `name`, `dataType` and `paramType` for Swagger's definitions to be proper.
+When defining parameters implicitly, it's important to set `name`, `dataType` and `paramType` for OpenAPIS's definitions to be proper.
 
 ```java
 @Operation(
@@ -454,7 +454,7 @@ When defining parameters implicitly, it's important to set `name`, `dataType` an
                public Response subscribe(...) { ... }
 ```
 
-In the above sample we can see a Servlet definition with several parameters. The 'dataType' can be either a primitive or a class name. The 'paramType' can be any of the parameter types that are supported by Swagger (refer to the javadocs or the spec for further details).
+In the above sample we can see a Servlet definition with several parameters. The 'dataType' can be either a primitive or a class name. The 'paramType' can be any of the parameter types that are supported by OpenAPI (refer to the javadocs or the spec for further details).
 
 ```js
 /test:
@@ -570,7 +570,7 @@ responses:
 
 ### [@Info](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html)
 
-The @Info annotation adds general metadata properties for a Swagger definition - corresponding to the [Info](http://swagger.io/specification#infoObject) object in the specification. As in the example above:
+The @Info annotation adds general metadata properties for an OpenAPI definition - corresponding to the [Info](http://swagger.io/specification#infoObject) object in the specification. As in the example above:
 
 ```java
 @Info(
