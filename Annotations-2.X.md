@@ -17,7 +17,7 @@ At the very least, as of version `2.0.0-rc1`:
 
 `@io.swagger.oas.annotations.Operation` is required at method level to have OpenAPI resolve the operation.
 
-`@javax.ws.rs.<HTTP_METHOD>` (e.g. `javax.ws.rs.GET` is required at method level.
+`@javax.ws.rs.<HTTP_METHOD>` (e.g. `javax.ws.rs.GET`) is required at method level.
 
 Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
