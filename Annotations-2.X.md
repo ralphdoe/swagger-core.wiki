@@ -25,7 +25,7 @@ Table of contents:
 * [Security Annotation Overview](#security-annotation-overview)
 * [Model Declaration](#model-declaration)
 
-**For your convenience, the [javadocs](TODO url) are available as well.**
+**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/) are available as well.**
 
 ## Quick Annotation Overview
 
