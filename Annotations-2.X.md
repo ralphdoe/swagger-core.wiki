@@ -1,23 +1,18 @@
 # Open API Specification Annotations
 
-In order to generate the OpenAPI documentation, swagger-core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
+In order to generate the OpenAPI documentation, our -core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
 
-This page introduces the annotations provided by swagger-core. They are grouped into four sections: 
+The Annotations reader only reads methods considering 3 aspects, 1. having a ``@Path`` in the method or class, 2. Having an ``@Operation`` Annotation in the method, 3. the method needs a HTTP Method, e.g. ``@GET``, ``@POST``, ``@PUT``.
 
-- Operations
-- Schemas
-- Info
-- Security
+This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API models.
 
 The documentation for each annotation is meant as an overview of its usage. Each annotation also has links to its javadocs (both on the header and at the end of the overview). The javadocs provide you with additional information about each annotation, especially dealing with some edge cases.
 
-At the very least, as of version `2.0.0-rc1`:
+At the very least:
 
-`@javax.ws.rs.Path` is required at class level to have OpenAPI scan root resources, in compliance with JAX-RS spec.
+`@javax.ws.rs.Path` is required at class level (since v1.5.8) to have OpenAPI scan root resoure, in compliance with JAX-RS spec.
 
-`@io.swagger.oas.annotations.Operation` is required at method level to have OpenAPI resolve the operation.
-
-`@javax.ws.rs.<HTTP_METHOD>` (e.g. `javax.ws.rs.GET`) is required at method level.
+Servlets require `@Parameters` to define the method parameters whereas JAX-RS based application can utilize the basic `@XxxxParam` annotations (`@QueryParam`, `@PathParam`...).
 
 Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
@@ -25,15 +20,15 @@ Table of contents:
 * [Security Annotation Overview](#security-annotation-overview)
 * [Model Declaration](#model-declaration)
 
-**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/) are available as well.**
+**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs) are available as well.**
 
 ## Quick Annotation Overview
 
 Name | Description
 --- | ---
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
-[@RequestBody](#requestbody) | Represents the body of the request in an Operation
-[@ApiResponse](#apiresponse) | Represents the response in an Operation
+[@RequestBody](#requestbody) | Represents the body of the request in each Operation
+[@ApiResponse](#apiresponse) | Represents the response of the Operation method
 [@Callback](#callback) | Describes a set of requests
 [@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
 [@Link](#link) | Represents a possible design-time link for a response.
@@ -118,15 +113,15 @@ The output would be:
           description: Invalid status value
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiOperation.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/ApiOperation.html).**
 
-### [@RequestBody](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html)
+### [@RequestBody](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/RequestBody.html)
 
 Describes a single request body.
 
 If there's a Parameter with no JAX-RS annotation (``@QueryParam``, ``@HeaderParam``, ``@BeanParam``),it automatically adds the parameter as a request body.This happens only when the http method is associated with the ``@PUT`` or ``@POST`` verb.
 
-If there's more than one parameter without annotations, like the case mentioned above, it only takes the first one as a RequestBody, the others are just excluded from RequestBody or Parameters.
+If there's more than one parameter without annotations, like the case mentioned above, it only takes the first one as a RequestBody, the others are jusAt excluded frLom RequestBody or Parameters.
 
 ```java
 public Response addPet(
@@ -160,7 +155,7 @@ We can add more information about the request body with the ``@RequestBody`` ann
 ```
 
 The output would be:
-```json
+```js
   post:
       summary: Create user
         description: This can only be done by the logged in user.
@@ -217,9 +212,9 @@ post:
       description: no description
 ```
 
-**For further details about this annotation, usage and edge cases, check out the, [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/RequestBody.html))**.
+**For further details about this annotation, usage and edge cases, check out the, [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/RequestBody.html))**.
 
-### [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
+### [@ApiResponse](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
 
 It's a common practice to return errors (or other success messages) using HTTP status codes. While the general return type of an operation is defined in the [@Operation](#operation), the rest of the return codes should be described using these annotations.
 
@@ -317,9 +312,9 @@ In this case the response would be:
 
 
 
-**For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@ApiResponse](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
 
-### [@Callback](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Callback.html)
+### [@Callback](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Callback.html)
 
 A map of possible out-of band callbacks related to the parent operation. Each value in the map is a Path Item Object that describes a set of requests that may be initiated by the API provider and the expected responses. The key value used to identify the callback object is an expression, evaluated at runtime, that identifies a URL to use for the callback operation.
 
@@ -381,9 +376,9 @@ callbacks:
             description: All other response codes will disable
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs, [@Callback](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Callback.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@Callback](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Callback.html))**.
 
-### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html)
+### [@Parameter](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Parameter.html)
 
 In the previous version of the Annotations we could see two scenarios and two group of Parameters related with Annotations as well, the first one was the ``@ApiParam``, the other was the ``@ApiImplicitParam``.
 
@@ -419,7 +414,7 @@ The output would be:
           format: int64
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Parameter.html).**
 
 ### Parameters
 
@@ -492,9 +487,9 @@ parameters:
          readOnly: true
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html), [@Parameters](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameters.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs ([@Parameter](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Parameter.html), [@Parameters](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Parameters.html))**.
 
-### [@Content](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Content.html)
+### [@Content](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Content.html)
 
 The content  object is a container and it provides schema and examples for a particular media type.
 
@@ -519,7 +514,7 @@ responses:
 
 ## Model Declaration
 
-### [@Schema](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Schema.html)
+### [@Schema](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Schema.html)
 
 Swagger-core builds the model definitions based on the references to them throughout the API introspection. The ``@Schema`` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
 The ``Schema`` Object allows the definition of input and output data types. These types can be objects, but also primitives and arrays. This object is an extended subset of the JSON Schema Specification.
@@ -573,7 +568,7 @@ responses:
 
 ## OpenAPI Info, Contact, License
 
-### [@Info](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html)
+### [@Info](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Info.html)
 
 The @Info annotation adds general metadata properties for an OpenAPI definition - corresponding to the [Info](http://swagger.io/specification#infoObject) object in the specification. As in the example above:
 
@@ -587,9 +582,9 @@ The @Info annotation adds general metadata properties for an OpenAPI definition 
   )
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html) for a complete list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Info.html) for a complete list of supported properties.
 
-### [@Contact](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Contact.html)
+### [@Contact](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Contact.html)
 
 The ``@Contact`` annotation adds contact properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [Contact](http://swagger.io/specification#contactObject) object in the specification. As in the example above:
 
@@ -603,9 +598,9 @@ The ``@Contact`` annotation adds contact properties to the ``@Info`` section of 
   )
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Contact.html) for a list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Contact.html) for a list of supported properties.
 
-### [@License](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/License.html)
+### [@License](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/License.html)
 
 The ``@License`` annotation adds license properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [License](http://swagger.io/specification#licenseObject) object in the specification. As in the example above:
 
@@ -619,9 +614,9 @@ The ``@License`` annotation adds license properties to the ``@Info`` section of 
   )
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/License.html) for a list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/License.html) for a list of supported properties.
 
-### [@Extension](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Extension.html)
+### [@Extension](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Extension.html)
 
 The extension annotation allows for adding of [extension properties](http://swagger.io/specification#vendorExtensions) to an OpenAPI definition. It is currently supported within the ``@Operation``, ``@Info`` and ``@Tag`` annotations. There are two ways to use it:
 
@@ -673,13 +668,13 @@ which will result in the following json:
 
 which wraps the contained extension properties in a JSON object.
 
-### [@ExtensionProperty](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ExtensionProperty.html)
+### [@ExtensionProperty](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/ExtensionProperty.html)
 
 An individual property within an extension - see previous [@Extension](#extension) section for examples.
 
 ## Security Definition
 
-###  [@SecurityScheme](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityScheme.html)
+###  [@SecurityScheme](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/SecurityScheme.html)
 
 Defines a security scheme that can be used by the operations. Supported schemes are HTTP authentication, an API key (either as a header or as a query parameter), OAuth2s common flows (implicit, password, application and access code) as defined in RFC6749, and OpenID Connect Discovery.
 
@@ -709,9 +704,9 @@ components:
             description: modify pets in your account
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs, [@SecurityScheme](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityScheme.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@SecurityScheme](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/SecurityScheme.html))**.
 
-###  [@SecurityRequirement](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityRequirement.html)
+###  [@SecurityRequirement](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/SecurityRequirement.html)
 
 Lists the required security schemes to execute this operation. The name used for each property MUST correspond to a security scheme declared in the Security Schemes under the Components Object.
 
@@ -782,4 +777,4 @@ components:
 
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs, [@SecurityScheme](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityRequirement.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs, [@SecurityScheme](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/SecurityRequirement.html))**.
