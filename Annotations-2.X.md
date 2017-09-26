@@ -4,7 +4,7 @@ In order to generate the OpenAPI documentation, our -core offers a set of annota
 
 The Annotations reader only reads methods considering 3 aspects, 1. having a ``@Path`` in the method or class, 2. Having an ``@Operation`` Annotation in the method, 3. the method needs a HTTP Method, e.g. ``@GET``, ``@POST``, ``@PUT``.
 
-This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API models.
+This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API schemas.
 
 The documentation for each annotation is meant as an overview of its usage. Each annotation also has links to its javadocs (both on the header and at the end of the overview). The javadocs provide you with additional information about each annotation, especially dealing with some edge cases.
 
@@ -18,7 +18,7 @@ Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
 * [Operation Declaration](#operation-declaration)
 * [Security Annotation Overview](#security-annotation-overview)
-* [Model Declaration](#model-declaration)
+* [Schema Declaration](#schema-declaration)
 
 **For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs) are available as well.**
 
@@ -220,7 +220,7 @@ It's a common practice to return errors (or other success messages) using HTTP s
 
 The ``@ApiResponse`` describes a concrete possible response. It cannot be used directly on the method or class/interface and needs to be included in the array value of responses inside the ``@Operation`` Annotation (whether there's one response or more).
 
-If the response is accompanied with a body, the body model can be described as well (one model per response).
+If the response is accompanied with a body, the body schema can be described as well (one schema per response).
 
 ```java
 @Operation(summary = "Finds Pets by status",
@@ -257,8 +257,6 @@ responses:
         schema:
           $ref: '#/components/schemas/SimpleResponse'
 ```
-
-In swagger-core 1.5.X, you can also add description of response headers as seen in the example above.
 
 The ``@Produces`` annotation can affect the contents of this annotation, for each response type of the ``@Produces`` it will be a content type defined:
 
@@ -427,7 +425,7 @@ Since there can be several parameters to be included, the `@Parameters` allows f
 
 In the OpenAPI Specification, these translate to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#parameterObject).
 
-When defining parameters implicitly, it's important to set `name`, `dataType` and `paramType` for OpenAPIS's definitions to be proper.
+When defining parameters implicitly, it's important to set `name` and `in` for OpenAPIS's definitions to be proper.
 
 ```java
 @Operation(
@@ -512,16 +510,16 @@ responses:
     description: Invalid status value
 ```
 
-## Model Declaration
+## Schema Declaration
 
 ### [@Schema](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/index.html?io/swagger/annotations/Schema.html)
 
-Swagger-core builds the model definitions based on the references to them throughout the API introspection. The ``@Schema`` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
+Swagger-core builds the schema definitions based on the references to them throughout the API introspection. The ``@Schema`` allows you to manipulate the meta data of a schema from a simple description or name change to a definition of polymorphism.
 The ``Schema`` Object allows the definition of input and output data types. These types can be objects, but also primitives and arrays. This object is an extended subset of the JSON Schema Specification.
 
 This translates to the [Schema Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#schema) in the OpenAPI Specification.
 
-At its basic functionality, you an use ``@Schema`` to change the name of the model and add a description to it, it can be builded in two ways, the manual one:
+At its basic functionality, you an use ``@Schema`` to change the name of the schema and add a description to it, it can be builded in two ways, the manual one:
 
 ```java
 public SimpleResponse getSimpleResponseWithParameters(
