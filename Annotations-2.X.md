@@ -712,6 +712,7 @@ Security Requirement Objects that contain multiple schemes require that all sche
 
 When a list of Security Requirement Objects is defined on the Open API object or Operation Object, only one of Security Requirement Objects in the list needs to be satisfied to authorize the request.
 
+It was recently added to the Operation object annotation a list a field called `securityRequirements` an array of `@SecurityRequirement`, as a declaration of which security mechanisms can be used for this operation.
 
 ```java
 @SecurityScheme(name = "myOauth2Security",
