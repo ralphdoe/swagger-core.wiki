@@ -1,18 +1,14 @@
 # Open API Specification Annotations
 
-In order to generate the OpenAPI documentation, our -core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
+In order to generate the OpenAPI documentation, our swagger-core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
 
-The Annotations reader only reads methods considering 3 aspects, 1. having a ``@Path`` in the method or class, 2. Having an ``@Operation`` Annotation in the method, 3. the method needs a HTTP Method, e.g. ``@GET``, ``@POST``, ``@PUT``.
+-This page introduces the annotations provided by swagger-core. They are grouped into four sections:
 
-This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API schemas.
+-At the very least, as of version `2.0.0-rc1`:		
 
-The documentation for each annotation is meant as an overview of its usage. Each annotation also has links to its javadocs (both on the header and at the end of the overview). The javadocs provide you with additional information about each annotation, especially dealing with some edge cases.
-
-At the very least:
-
-`@javax.ws.rs.Path` is required at class level (since v1.5.8) to have OpenAPI scan root resource, in compliance with JAX-RS spec.
-
-Servlets require `@Parameters` to define the method parameters whereas JAX-RS based application can utilize the basic `@XxxxParam` annotations (`@QueryParam`, `@PathParam`...).
+-`@javax.ws.rs.Path` is required at class level to have OpenAPI scan root resources, in compliance with JAX-RS spec.
+-`@io.swagger.oas.annotations.Operation` is required at method level to have OpenAPI resolve the operation.
+-`@javax.ws.rs.<HTTP_METHOD>` (e.g. `javax.ws.rs.GET`) is required at method level
 
 Table of contents:
 * [Quick Annotation Overview](#quick-annotation-overview)
@@ -20,15 +16,15 @@ Table of contents:
 * [Security Annotation Overview](#security-annotation-overview)
 * [Schema Declaration](#schema-declaration)
 
-**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs) are available as well.**
+**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v2.0.0-RC1/apidocs/) are available as well.**
 
 ## Quick Annotation Overview
 
 Name | Description
 --- | ---
 [@Operation](#operation) | Describes an operation or typically a HTTP method against a specific path.
-[@RequestBody](#requestbody) | Represents the body of the request in each Operation
-[@ApiResponse](#apiresponse) | Represents the response of the Operation method
+[@RequestBody](#requestbody) | Represents the body of the request in an Operation
+[@ApiResponse](#apiresponse) | Represents the response in an Operation
 [@Callback](#callback) | Describes a set of requests
 [@Parameter](#parameter) | Represents a single parameter in an OpenAPI Operation.
 [@Link](#link) | Represents a possible design-time link for a response.
@@ -77,7 +73,7 @@ A JAX-RS usage would be:
    public Response findPetsByStatus(...) { ... }
 ```
 
-The `summary` of the annotation is a short description on the API. Since this is displayed in the list of operations in Swagger-UI and the location is limited in size, this should be kept short (preferably shorter than 120 characters). The `description` allows you to give significantly more details about the operations. `responses` is the return type of the method. Notice that the actual method declaration returns an `ApiResponse` map. Keep in mind that Java has type erasure, so using generics in the return type may not be parsed properly, and the `responses` should be used directly. The `requestBody` specify a complex parameter received by the method. The `@GET` JAX-RS annotation will be used as the (HTTP) `method` field of the operation, and the `@Path` would tell us the path of the operation (operations are grouped under the same path, one for each HTTP method used).
+The `summary` of the annotation is a short description on the API. Since this is displayed in the list of operations in Swagger-UI and the location is limited in size, this should be kept short (preferably shorter than 120 characters). The `description` allows you to give significantly more details about the operations. `responses` is the return type of the method. Notice that the actual method declaration returns an `ApiResponse` map. Keep in mind that Java has type erasure, so using generics in the return type may not be parsed properly, and the `responses` should be used directly. The `requestBody` specify a complex parameter received by the method. It was also added a securityRequirements array of `SecurityRequirement`. The `@GET` JAX-RS annotation will be used as the (HTTP) `method` field of the operation, and the `@Path` would tell us the path of the operation (operations are grouped under the same path, one for each HTTP method used).
 
 The output would be:
 ```js
@@ -121,7 +117,7 @@ Describes a single request body.
 
 If there's a Parameter with no JAX-RS annotation (``@QueryParam``, ``@HeaderParam``, ``@BeanParam``),it automatically adds the parameter as a request body.This happens only when the http method is associated with the ``@PUT`` or ``@POST`` verb.
 
-If there's more than one parameter without annotations, like the case mentioned above, it only takes the first one as a RequestBody, the others are jusAt excluded frLom RequestBody or Parameters.
+If there's more than one parameter without annotations, like the case mentioned above, it only takes the first one as a RequestBody, the others are just excluded from RequestBody or Parameters.
 
 ```java
 public Response addPet(
@@ -129,7 +125,7 @@ public Response addPet(
 ```
 
 The output would be:
-```js
+```json
       requestBody:
         description: Pet object that needs to be added to the store
           content:
