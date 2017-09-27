@@ -2,7 +2,14 @@
 
 In order to generate the OpenAPI documentation, our swagger-core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
 
--This page introduces the annotations provided by swagger-core. They are grouped into four sections:
+-This page introduces the annotations provided by swagger-core. They are grouped into four sections
+
+- Operations
+- Schemas		
+- Info		
+- Security
+
+ The documentation for each annotation is meant as an overview of its usage. Each annotation also has links to its javadocs (both on the header and at the end of the overview). The javadocs provide you with additional information about each annotation, especially dealing with some edge cases.
 
 -At the very least, as of version `2.0.0-rc1`:		
 
